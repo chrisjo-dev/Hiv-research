@@ -1,102 +1,167 @@
-# HIV Therapeutics Research (Computational)
+# HIV 저장소 측정 문제
 
-Early-stage, non-commercial, open computational research on HIV antiretroviral therapy. This repository is a public project description. It does not report results.
+완치 임상시험은 치료가 들었는지 판단하기 어렵다. 남은 복제 가능한 HIV(replication-competent HIV)를 정확히 재지 못하기 때문이다. 이 저장소는 그 측정 문제 하나에 대한 계산 연구 계획이다. 결과를 보고하지 않는다.
 
-**Wonsang Jo** — independent researcher, South Korea. No institutional affiliation.  
-GitHub: [@chrisjo-dev](https://github.com/chrisjo-dev)
+**조원상 (Wonsang Jo)** — 독립 연구자, 대한민국. 소속 기관이 없다. 습식 실험실이 없다.  
+GitHub: [@chrisjo-dev](https://github.com/chrisjo-dev) · 공개 페이지: <https://chrisjo-dev.github.io/Hiv-research/>
 
 | | |
 | --- | --- |
-| Status | Early-stage. Work described here is planned, not completed. |
-| Scope | Computational only. Public data. No patient data. |
-| Use | Non-commercial open science. Not medical advice and not a clinical study. |
-| License | [MIT License](LICENSE) © 2026 Wonsang Jo |
+| 상태 | 초기 단계. 여기 적힌 두 프로젝트는 계획이며, 시작하지 않았다. |
+| 범위 | 계산만 한다. 공개 자료에서 시작한다. 환자 식별 자료는 쓰지 않는다. |
+| 숫자 | 아래 통계는 인용한 논문의 값이다. 이 저장소가 계산한 결과가 아니다. |
+| 사용 | 비상업 공개 과학. 의료 조언이 아니고, 임상 연구가 아니다. |
+| 라이선스 | [MIT License](LICENSE) © 2026 조원상 (Wonsang Jo) |
 
-A short public page for this project lives in [`index.html`](index.html).
+앞선 치료제 조사(약제 내성, 장기 독성, 네 단백질 표적)는 지우지 않았다. [배경 조사](background/survey.html)에 그대로 옮겨 두었다.
 
-## Research problem
+## 연구 질문
 
-Combination antiretroviral therapy lets many people with HIV live long lives, but two problems remain open.
+항레트로바이러스 치료를 멈추면 바이러스혈증이 돌아오는 사람이 대부분이다. 완치 임상시험은 그 재출현(viral rebound)이 늦어지거나 없어지는지로 효과를 보려 한다. 그러려면 치료 중에 남은 복제 가능한 HIV의 양을 재야 한다.
 
-**Drug resistance.** HIV replicates through an error-prone reverse transcriptase, so mutations that reduce susceptibility to a drug can be selected during treatment. A regimen can lose effect, and later options become narrower.
+널리 가정된 전제는, 온전한 프로바이러스(intact provirus)를 세면 치료 중단 후 재출현까지의 시간을 예측할 수 있다는 것이다. 아래 자료는 그 전제를 뒷받침하지 않는다. A5345의 만성 치료군에서는 Spearman r = −0.37 (P = 0.04)가 보고되었다. 더 큰 통합 분석에서는 온전한 HIV DNA가 재출현 지연과 연관되지 않았다.
 
-**Long-term toxicity.** Antiretroviral drugs are taken for life. Cumulative adverse effects — metabolic, renal, cardiovascular, bone, and others, depending on the drug class — matter as much as antiviral activity when treatment lasts for decades.
+이 저장소가 묻는 것은 두 가지이다.
 
-This project asks a computational question only: using public bioactivity, structure, and resistance data, can candidate molecules be compared in a way that accounts for both predicted activity and known resistance liabilities? No experimental measurements, animal studies, or clinical claims are part of this repository.
+1. IPDA와 Q4 프라이머·프로브는 아형과 지역의 서열 불일치 때문에 얼마나 자주 실패하는가.
+2. 재활성화의 생물학적 변동과 측정의 잡음을 넣으면, 저장소 크기와 재출현 시간 사이의 상관은 어디까지 올라갈 수 있는가. 관측된 r ≈ −0.37은 측정의 한계인가, 생물학의 한계인가.
 
-## Targets
+두 질문 모두 아직 답이 없다.
 
-The planned scope is four HIV-1 proteins that antiretroviral drugs already act on, or that are established directions in antiviral research:
+## 왜 아직 풀리지 않았는가
 
-| Target | Role in the virus | Why it is in scope |
+측정법끼리 같은 시료를 다르게 읽고, 어느 방법도 복제 가능한 저장소를 그대로 세지 못한다.
+
+- **온전한 DNA를 세는 법과 바이러스를 길러 세는 법이 어긋난다.** IPDA와 QVOA의 상관은 r = 0.48 (p = 0.003, n = 35)이었다 (Bruner 등, *Nature* 2019).
+- **같은 시료에서도 온전한 수의 정의에 따라 수십 배가 갈린다.** IPDA는 Q4PCR보다 온전한 프로바이러스를 약 40배 많이 측정했고, 추정 반감기는 108개월과 65개월이었다. 모형의 일부는 이 차이를 결함 프로바이러스의 오분류로 설명한다 (Reeves 등, *Nature Communications* 2023).
+- **길러서 세는 법은 낮게 센다.** 유도되지 않은 클론 213개 중 11.7%가 온전한 유전체를 가졌고, 저장소는 최대 60배 더 클 수 있다 (Ho 등, *Cell* 2013).
+- **프라이머가 서열에 안 맞으면 온전한 바이러스가 있어도 0으로 읽힌다.** 북미 아형 B에서 IPDA 실패는 13/46 (28%)이었고, 시험한 11건 모두에서 복제 가능한 바이러스가 나왔다 (Kinloch 등, 2021). 다른 코호트에서는 7/39 (18%)가 실패했다 (Gaebler 등, 2021). 아형 A1/D에는 축퇴 염기 IPDA-A1D가 필요했다 (Lee 등, 2024). 지금의 불일치 기준은 실험적 실패를 민감도 18–53%로만 예측했다 (Arikatla 등, 2025).
+- **거의 전장 서열도 정의가 하나로 고정되어 있지 않다.** 긴 바깥 PCR은 전장 프로바이러스의 약 70%를 놓치고, ‘온전한’의 정의는 실험실마다 다르다 (White 등, 2022).
+- **혈액은 림프구의 일부만 담는다.** 순환 림프구는 1–2%이고, 98%를 넘는 림프구는 조직에 있다 (Massanella와 Richman, *JCI* 2016).
+
+그래서 완치 임상시험의 음성 결과는, 저장소가 그대로인 것인지 측정이 못 본 것인지 가르기 어렵다.
+
+## 근거
+
+음의 상관(r < 0)은 측정값이 클수록 재출현이 빠르다는 방향이다. 위험비(HR)가 1보다 크면, 그 모형에서 측정값이 높을수록 사건이 빠르다.
+
+### 재출현, 치료 후 통제
+
+| 연구 | 대상 | 보고된 연관 | 출처 |
+| --- | --- | --- | --- |
+| Li 등, *JCI Insight* 2024 | ACTG A5345. 평가 가능한 45명(만성 치료 33명, 초기 치료 12명). 재출현 중앙값 22일(범위 13–230일). 1차 시점은 확인된 혈장 HIV RNA 1,000 copies/mL 이상 | 만성 치료군에서 IPDA 온전한 프로바이러스 DNA와 재출현 시간의 Spearman r = −0.37, P = 0.04. 전체에서 총 세포 연관 RNA r = −0.26, P = 0.08. 초기 치료군에서 잔존 바이러스혈증(integrase single-copy assay, iSCA) r = −0.68, P = 0.02 | [PMC10967395](https://pmc.ncbi.nlm.nih.gov/articles/PMC10967395/) |
+| Ma 등, *Immunity* 2026 | 75명. A5345 41명과 덴마크 코호트 3개(CLEAR, TEACH, REDUC) 34명 | 온전한 HIV DNA는 재출현 지연과 연관되지 않았다 | [PMC13245417](https://pmc.ncbi.nlm.nih.gov/articles/PMC13245417/) |
+| Lu 등, *PNAS* 2018 | 광범위 중화항체(bNAb) 투여 후 치료 중단, 12명 | 투여 전 온전한 프로바이러스 수는 재출현 시점과 상관하지 않았다 (P = 0.69). 재출현 혈장 서열은 대체로 온전한 프로바이러스들의 재조합으로 설명되었다 | [PMC6275529](https://pmc.ncbi.nlm.nih.gov/articles/PMC6275529/) |
+| Sharaf 등, *JCI* 2018 | 치료 후 통제 | 총 프로바이러스 수는 치료 후 통제를 예측했다. 온전한 프로바이러스 수는 예측하지 못했다. 이 논문에서 그 대비의 상관계수는 여기 옮기지 않았다 | [PubMed 30024859](https://pubmed.ncbi.nlm.nih.gov/30024859/) |
+| Williams 등, *eLife* 2014 | SPARTAC. 논문이 분석한 참가자는 154명이다. 400 copies/mL 재출현의 생존 곡선은 n = 46이다. 이 위험비를 154명 전체의 계산으로 읽지 않는다 | 치료 중단 시점의 총 HIV-1 DNA는, CD4 세포 수를 함께 넣은 다변량 Cox 모형에서 혈장 HIV-1 RNA 400 copies/mL까지의 재출현 시간을 예측했다. HR 2.68 (95% CI 1.31–5.48), p = 0.0069 | [PMC4199415](https://pmc.ncbi.nlm.nih.gov/articles/PMC4199415/) |
+
+Li 등의 만성 치료군 상관은 전제가 기대하는 방향이고 P = 0.04이다. 그 한 결과를 전제가 성립하는 근거로 두지 않는다. 같은 논문에서 세포 연관 RNA의 전체 상관은 P = 0.08이었다. 더 큰 Ma 등의 분석은 온전한 HIV DNA와 재출현 지연의 연관을 보지 못했다. Lu 등에서는 온전한 수와 재출현 시점의 P = 0.69였다. Sharaf 등에서는 총 프로바이러스 수가 치료 후 통제를 예측하고 온전한 수는 예측하지 못했다. Williams 등의 예측 인자는 온전한 DNA가 아니라 중단 시점의 총 HIV-1 DNA였다.
+
+### 측정법의 불일치
+
+| 사실 | 숫자 | 출처 |
 | --- | --- | --- |
-| Protease | Cuts viral polyproteins into mature proteins | Long-standing drug target with extensive public structures, bioactivity, and resistance annotation |
-| Reverse transcriptase | Copies viral RNA into DNA | Target of nucleoside and non-nucleoside inhibitors; resistance is densely documented |
-| Integrase | Inserts viral DNA into the host genome | Target of integrase strand-transfer inhibitors; resistance remains an active problem |
-| Capsid | Forms the viral core and takes part in trafficking | Newer inhibitor class, included so the same public-data workflow can be tried beyond the three classical enzymes |
+| IPDA와 QVOA의 상관 | r = 0.48 (p = 0.003, n = 35) | Bruner 등, *Nature* 2019. [PubMed 30700913](https://pubmed.ncbi.nlm.nih.gov/30700913/) |
+| 같은 시료에서 IPDA와 Q4PCR | IPDA가 온전한 프로바이러스를 약 40배 많이 측정. 추정 반감기 108개월과 65개월. 모형은 차이의 일부를 결함 프로바이러스 오분류로 돌린다 | Reeves 등, *Nature Communications* 2023. [PubMed 37443365](https://pubmed.ncbi.nlm.nih.gov/37443365/) |
+| QVOA가 놓치는 온전한 유전체 | 유도되지 않은 클론 213개 중 11.7%가 온전한 유전체. 저장소는 최대 60배 더 클 수 있다 | Ho 등, *Cell* 2013. [PubMed 24243014](https://pubmed.ncbi.nlm.nih.gov/24243014/) |
+| IPDA 프라이머·프로브 실패, 북미 아형 B | 13/46 (28%). 13건 모두 프로브 불일치 또는 프라이머 3′ 말단 불일치. 시험한 11건 모두에서 복제 가능한 바이러스 회수. 실패를 빼면 IPDA–QVOA 상관이 ρ = 0.03 (p = 0.83)에서 ρ = 0.35 (p = 0.07) | Kinloch 등, *Nature Communications* 2021. [doi:10.1038/s41467-020-20442-3](https://doi.org/10.1038/s41467-020-20442-3) |
+| IPDA 실패, 또 다른 코호트 | 7/39 (18%) | Gaebler 등, *Journal of Virology* 2021. [doi:10.1128/jvi.01986-20](https://journals.asm.org/doi/10.1128/jvi.01986-20) |
+| 아형 A1/D | 축퇴 염기를 넣은 IPDA-A1D가 필요했다 | Lee 등, *Nature Communications* 2024. [s41467-024-48985-9](https://www.nature.com/articles/s41467-024-48985-9) |
+| 현재 불일치 기준의 예측 | 실험적 실패에 대한 민감도 18–53% | Arikatla 등, *Viruses* 2025. [PubMed 41305478](https://pubmed.ncbi.nlm.nih.gov/41305478/) |
+| Q4PCR / Q4ddPCR | 표적 4개와 차세대 염기서열. 서열 변이에 덜 민감하다. Q4ddPCR는 99개 시료 중 93개(94%)를 정량했다 | Gaebler 등, *JEM* 2019, [PubMed 31350309](https://pubmed.ncbi.nlm.nih.gov/31350309/). Scheck 등, *Nature Communications* 2026, [s41467-026-69413-0](https://www.nature.com/articles/s41467-026-69413-0) |
+| FLIPS와 거의 전장 서열 | 긴 바깥 PCR이 전장 프로바이러스의 약 70%를 놓친다. ‘온전한’의 정의가 실험실마다 다르다 | White 등, *PLoS Pathogens* 2022. [PubMed 36074794](https://pubmed.ncbi.nlm.nih.gov/36074794/) |
+| 혈액만 채취 | 림프구의 1–2%만 순환한다. 98%를 넘는 림프구는 조직에 있다 | Massanella와 Richman, *JCI* 2016. [PMC4731179](https://pmc.ncbi.nlm.nih.gov/articles/PMC4731179/) |
 
-Inclusion of a target does not mean a compound, pose, or ranking exists yet.
+### 이론적 배경
 
-## Methods
+이 배수는 각 논문의 추정이다. 이 저장소가 재현한 값이 아니다.
 
-All methods below are the planned workflow. None of them has been run for this project.
+- Hill 등, *PNAS* 2014. 대부분의 사람이 1년 동안 재출현 없이 지내려면 저장소를 약 2000배 줄여야 한다는 추정. <https://www.pnas.org/doi/10.1073/pnas.1406663111>
+- Pinkevych 등, *PLoS Pathogens* 2015. 재활성화가 약 6일(5.1–7.6일)에 한 번이라는 추정. 약 1년을 기대하려면 50–70배 감소가 필요하다는 추정. <https://journals.plos.org/plospathogens/article?id=10.1371%2Fjournal.ppat.1005000>
+- Pinkevych 등, *eLife* 2019. SIV에서 DNA가 100배 늘어도 재활성화 빈도는 2배만 늘었다. <https://pubmed.ncbi.nlm.nih.gov/31650954/>
 
-- **Public data.** Bioactivity and assay records from [ChEMBL](https://www.ebi.ac.uk/chembl/), experimental structures from the [Protein Data Bank](https://www.rcsb.org/), and resistance annotations from the [Stanford HIV Drug Resistance Database (HIVDB)](https://hivdb.stanford.edu/). Source licenses and access dates will be recorded with any curated table.
-- **Molecular docking.** Reproducible docking against public structures, used as a baseline geometric hypothesis rather than as evidence of activity.
-- **ML activity models.** Models trained only on public assay data, with the split, metric, and failure cases written down before any model is treated as a baseline.
-- **Resistance-aware candidate ranking.** A ranking that combines an activity estimate with HIVDB resistance annotations, so a molecule that looks active but sits on known resistance liabilities is not ranked as if those liabilities were absent.
-- **AI-assisted workflow.** Language models may help with literature triage, code, and documentation. The researcher checks sources and outputs. Model text is not a result and is not cited as evidence.
+DNA 양이 크게 달라도 재활성화 빈도는 조금만 달라질 수 있다. 그러면 측정이 완벽해도 저장소 크기와 재출현 시간의 상관은 낮을 수 있다. 그 상한이 얼마인지는 프로젝트 2의 질문이고, 아직 계산하지 않았다.
 
-No new biological materials are generated. The project does not design, synthesize, or culture virus.
+## 두 프로젝트
 
-## Roadmap
+둘 다 계획이다. 코드, 그림, 적합된 계수, 예측 실패율, 시뮬레이션 출력은 없다. 예상 주 수는 작업량의 대략적인 추정이지 달력이 아니다.
 
-| Phase | Name | Aim |
-| --- | --- | --- |
-| 1 | Data curation | Assemble public ChEMBL, PDB, and HIVDB records for the four targets. Document identifiers, access dates, filters, and redistribution terms. |
-| 2 | Baseline docking and ML models | Fix a docking protocol and simple activity models on the curated public sets. Publish the protocol, including where the baseline fails. |
-| 3 | Resistance-aware ranking | Rank candidates by predicted activity together with known resistance annotations. Treat the list as a computational research output, not as evidence of efficacy. |
-| 4 | Open report and release | Write a methods-first open report and release code and redistributable derived tables under the MIT License. |
+### 1. IPDA / Q4 불일치의 아형 횡단 분석 (주 프로젝트)
 
-Every phase is planned. This repository does not mark any phase as started or finished, and it contains no performance numbers.
+예상 6–10주. 작업 문서: [projects/ipda-q4-mismatch/README.md](projects/ipda-q4-mismatch/README.md).
 
-## Open science
+공개 프로바이러스 서열에서 IPDA와 Q4 프라이머·프로브의 불일치 위치와 개수를 센다. 3′ 말단에 더 큰 가중치를 둘 수 있는 결합 실패 모형을, 위의 공개 실패 사례에 맞추고 확인한다. 가중치와, 맞추는 사례와 확인하는 사례의 분할은 모형을 보기 전에 프로젝트 문서에 고정한다. 지금은 고정하지 않았다. 이어서 아형과 지역별 예측 실패율을 정리하고, 축퇴 프라이머를 제안한다.
 
-- The project is independent, non-commercial, and not affiliated with a university, company, hospital, or funder.
-- Inputs are public databases. Patient-identifiable data, clinical records, and unpublished proprietary sets are out of scope.
-- Curated tables will carry the upstream license and will be omitted where redistribution is not allowed.
-- Methods, code, negative findings, and the limits of each baseline are meant to be published with the same visibility as any ranking.
-- Nothing in this repository should be read as a measured result, a preprint, or a publication. There are none yet.
-- Questions and corrections are welcome via [GitHub issues](https://github.com/chrisjo-dev/Hiv-research/issues).
+제안의 실험 확인은 범위 밖이다. 새 프라이머가 실제로 결합하는지는 습식 실험으로만 알 수 있고, 이 저장소에는 그 공동연구자가 없다.
 
-This project is not medical advice. It does not recommend starting, stopping, or changing antiretroviral therapy.
+### 2. 재출현 시간 예측의 이론적 상한 (병렬)
 
-## Planned repository structure
+예상 4–8주. 외부 데이터 파일이 필요 없다. 작업 문서: [projects/rebound-ceiling/README.md](projects/rebound-ceiling/README.md).
 
-Only `README.md`, `index.html`, and `LICENSE` are in the repository today. The tree below is the intended layout once work begins. Those directories have not been created.
+사람마다 다른 재활성화 속도와 증식, 푸아송 계수 잡음, 측정 실패율을 넣은 시뮬레이션으로, 측정된 저장소 크기와 재출현 시간의 상관이 어디까지 올라가는지 묻는다. 분포의 형태와 기본 실패율은 코드를 쓰기 전에 문서에 고정한다. 지금은 고정하지 않았다. 잡음을 0으로 둔 경우와 공개된 실패율을 둔 경우를 나란히 볼 계획이다. 관측된 r ≈ −0.37이 어느 쪽에 가까운지는 그 비교의 결과이며, 여기에 미리 적지 않는다.
+
+## 자료와 접근 제약
+
+작업은 완전히 공개된 자료에서 시작한다.
+
+**프로젝트 1이 받을 공개 서열**
+
+- [Los Alamos HIV Sequence Database](https://www.hiv.lanl.gov/)
+- Scheck 등(2026)이 보고한 GenBank 범위: MN090187–MN090943, MT189273–MT191008, MT191115–MT191120, MW059111–MW059266, MW059441–MW059533, MW059602–MW059688, MW060242–MW063069
+- Lu 등(2018)이 보고한 GenBank 범위: MK114635–MK116224
+
+**지금 받지 않는 자료**
+
+- A5345 개인 수준 자료는 SDAC(Statistical and Data Analysis Center)에 요청하고 ACTG 승인이 필요하다.
+- Einkauf 2022 프로바이러스 서열은 공개되어 있지 않고, 데이터 사용 계약이 필요하다.
+
+기관 서명은 소속이 없으면 받기 어려울 수 있다. 두 자료는 시작 조건이 아니다. 승인이 생긴 뒤에야 범위를 다시 적는다.
+
+**같이 적어 두는 공개 자원**
+
+이 목록은 쓸 수 있는 공개 자원이다. 각 세트의 내용을 여기서 요약하지 않고, 프로젝트의 입력으로 이미 골랐다는 뜻도 아니다.
+
+- [Retrovirus Integration Database](https://rid.cancer.gov/)
+- GEO [GSE144334](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE144334), [GSE168337](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168337), [GSE187515](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE187515), [GSE268010](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE268010), [GSE290636](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE290636)
+
+받은 원본은 커밋하지 않는다. 각 프로젝트의 `data/README.md`가 그 규칙을 반복한다.
+
+## 한계
+
+- 완료된 분석이 없다. 실패율 지도, 축퇴 프라이머 서열, 상관의 상한을 이 저장소가 알고 있는 것처럼 읽으면 안 된다.
+- 계산만 한다. 바이러스, 프라이머, 세포를 만들지 않는다. 프라이머 제안이 나중에 나와도 실험 검증이 필요하다. 그 검증을 맡을 공동연구자는 이 프로젝트에 없다.
+- 독립 연구이다. 대학, 병원, 회사, 연구실, 자금 지원 기관에 소속되어 있지 않다. 학위나 과제를 이 저장소가 대표하지 않는다.
+- 소속이 없어 A5345와 Einkauf 2022 자료의 기관 서명이 어려울 수 있다. 공개 서열로 시작하는 이유는 그 제약이다.
+- 공개 서열의 상당수는 혈액에서 온다. Massanella와 Richman(2016)이 적었듯이 림프구의 대부분은 조직에 있다. 서열 데이터베이스 분석이 조직 저장소를 대표하지 않는다.
+- ‘온전한’은 논문마다 다르다 (White 등, 2022). 프로젝트 1은 그 정의를 하나로 합쳤다고 말하지 않는다.
+- Hill의 약 2000배와 Pinkevych의 50–70배는, 약 1년을 재출현 없이 지내는 데 필요한 감소에 대한 서로 다른 추정이다. 어느 쪽도 이 저장소의 결론이 아니다.
+- 언어 모형은 문헌을 찾고 문장을 다듬는 데 쓸 수 있다. 출처와 숫자는 연구자가 확인한다. 모형이 쓴 문장은 결과가 아니다.
+- 의료 조언이 아니다. 치료의 시작, 중단, 변경을 권하지 않는다.
+
+질문과 정정은 [GitHub 이슈](https://github.com/chrisjo-dev/Hiv-research/issues)로 받는다.
+
+## 저장소 구조
 
 ```text
 .
-├── README.md                  # project overview
-├── index.html                 # public project page
-├── LICENSE                    # MIT License
-├── data/                      # planned: curated public tables and source notes
-│   ├── chembl/
-│   ├── pdb/
-│   └── hivdb/
-├── notebooks/                 # planned: exploratory analysis
-├── src/                       # planned: executable workflow
-│   ├── docking/
-│   ├── models/
-│   └── ranking/
-├── targets/                   # planned: notes per target
-│   ├── protease/
-│   ├── reverse-transcriptase/
-│   ├── integrase/
-│   └── capsid/
-└── docs/                      # planned: methods notes and the open report
+├── README.md
+├── index.html                          # 공개 페이지. GitHub Pages가 main 루트에서 이 파일을 연다
+├── style.css
+├── background/survey.html              # 앞선 치료제 조사
+├── LICENSE
+├── projects/README.md
+├── projects/ipda-q4-mismatch/          # 프로젝트 1. 계획
+│   ├── README.md
+│   ├── requirements.txt                # 주석만. 설치하거나 실행하지 않음
+│   └── data/README.md                  # 원본은 커밋하지 않음. 데이터 파일 없음
+└── projects/rebound-ceiling/           # 프로젝트 2. 계획. 외부 자료 불필요
+    ├── README.md
+    ├── requirements.txt
+    └── data/README.md
 ```
 
-## License
+분석 코드 디렉터리는 코드를 쓸 때 만든다. 빈 소스 나무를 결과처럼 두지 않았다.
 
-Released under the [MIT License](LICENSE). Copyright © 2026 Wonsang Jo.
+## 라이선스
+
+[MIT License](LICENSE). Copyright © 2026 조원상 (Wonsang Jo).
