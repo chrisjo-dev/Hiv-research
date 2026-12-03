@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HIV Therapeutics Research (Computational)</title>
+  <meta name="description" content="Early-stage, non-commercial computational research on HIV antiretroviral drug resistance and long-term toxicity. Independent project by Wonsang Jo, South Korea.">
+  <meta name="author" content="Wonsang Jo">
+  <meta name="theme-color" content="#7f1d1d">
+  <style>
+    :root {
+      --ink: #241416;
+      --muted: #5e4648;
+      --line: #eadfdc;
+      --paper: #f7f1ee;
+      --card: #fffcfb;
+      --red: #9f1239;
+      --red-deep: #6b1028;
+      --shadow: 0 1px 2px rgba(60, 16, 24, 0.04), 0 12px 32px rgba(60, 16, 24, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Segoe UI", "Avenir Next", "Helvetica Neue", sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    a { color: var(--red-deep); }
+
+    a:hover { color: var(--red); }
+
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: -3rem;
+      background: #fff;
+      color: var(--ink);
+      padding: 0.4rem 0.7rem;
+      z-index: 2;
+    }
+
+    .skip:focus { top: 0.6rem; }
+
+    header {
+      color: #fff8f6;
+      background:
+        radial-gradient(1200px 420px at 90% -10%, rgba(255, 228, 214, 0.28), transparent 55%),
+        linear-gradient(115deg, #4c0519 0%, #881337 42%, #be123c 78%, #9f1239 100%);
+      padding: 3.5rem 1.25rem 2.75rem;
+    }
+
+    .wrap {
+      width: min(920px, 100%);
+      margin: 0 auto;
+    }
+
+    .kicker {
+      margin: 0 0 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+      font-weight: 650;
+      color: #fecdd3;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Palatino, "Palatino Linotype", "Iowan Old Style", Georgia, serif;
+      font-size: clamp(2.1rem, 5vw, 3.35rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+    }
+
+    .byline {
+      margin: 1rem 0 0;
+      font-size: 1.05rem;
+      color: #ffe4e6;
+    }
+
+    .byline a { color: #fff; }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 1.35rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pills li {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 0.18rem 0.7rem;
+      font-size: 0.82rem;
+    }
+
+    main {
+      width: min(920px, calc(100% - 2rem));
+      margin: -1.4rem auto 3rem;
+    }
+
+    nav.toc {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    nav.toc ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav.toc a {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 0.9rem;
+      background: #fff5f6;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.12rem 0.7rem;
+    }
+
+    nav.toc a:hover { border-color: #be123c; }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 1.35rem 1.35rem 1.2rem;
+      margin: 0 0 1rem;
+    }
+
+    h2 {
+      margin: 0 0 0.7rem;
+      font-family: Palatino, "Palatino Linotype", "Iowan Old Style", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
+    }
+
+    p { margin: 0.7rem 0; }
+
+    p:first-of-type { margin-top: 0; }
+
+    .note {
+      border-left: 3px solid #be123c;
+      background: #fff5f5;
+      padding: 0.7rem 0.9rem;
+      border-radius: 0 10px 10px 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 0.9rem;
+    }
+
+    .target {
+      border: 1px solid var(--line);
+      border-top: 3px solid #be123c;
+      border-radius: 12px;
+      padding: 0.85rem 0.95rem 0.75rem;
+      background: #fff;
+    }
+
+    .target p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    ul { margin: 0.4rem 0 0.2rem; padding-left: 1.15rem; }
+
+    li { margin: 0.35rem 0; }
+
+    li strong { color: var(--ink); }
+
+    .table-scroll {
+      overflow-x: auto;
+      margin-top: 0.8rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 0.96rem;
+    }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.7rem 0.8rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: #fde8ea;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--red-deep);
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    code, pre {
+      font-family: "IBM Plex Mono", "ui-monospace", "SFMono-Regular", Consolas, monospace;
+      font-size: 0.86rem;
+    }
+
+    pre {
+      background: #2a1216;
+      color: #ffe4e6;
+      padding: 1rem 1.05rem;
+      border-radius: 12px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      padding: 1.4rem 1rem 2rem;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 700px) {
+      header { padding: 2.4rem 1rem 2.2rem; }
+      .grid { grid-template-columns: 1fr; }
+      section.card { padding: 1.1rem 1rem 1rem; }
+      nav.toc ol { padding-left: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <p class="kicker">Open science · Computational</p>
+      <h1>HIV Therapeutics Research (Computational)</h1>
+      <p class="byline">
+        Wonsang Jo · independent researcher, South Korea · no institutional affiliation<br>
+        <a href="https://github.com/chrisjo-dev">GitHub @chrisjo-dev</a>
+      </p>
+      <ul class="pills">
+        <li>Early-stage</li>
+        <li>Non-commercial</li>
+        <li>Open science</li>
+        <li>MIT License</li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="content">
+    <nav class="toc" aria-label="Contents">
+      <ol>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#targets">Targets</a></li>
+        <li><a href="#methods">Methods</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#open-science">Open science</a></li>
+        <li><a href="#structure">Repository</a></li>
+      </ol>
+    </nav>
+
+    <section class="card" id="problem">
+      <h2>Research problem</h2>
+      <p>
+        Combination antiretroviral therapy lets many people with HIV live long lives.
+        Two problems remain open: <strong>drug resistance</strong> and <strong>long-term toxicity</strong>.
+      </p>
+      <p>
+        HIV copies its genome with an error-prone reverse transcriptase, so mutations that
+        reduce susceptibility to a drug can be selected during treatment. A regimen can lose
+        effect, and the drugs still available later become fewer. The medicines that remain
+        effective are taken for life, and cumulative toxicity — metabolic, renal, cardiovascular,
+        bone, and others, depending on the class — is part of the therapeutic problem, not a side note.
+      </p>
+      <p>
+        This project asks a computational question: using public bioactivity, structure, and
+        resistance data, can candidate molecules be compared so that predicted activity and
+        known resistance liabilities are both visible? It is a description of planned work.
+        It is not a clinical study, and it reports no measurements.
+      </p>
+      <p class="note">
+        Not medical advice. Nothing here recommends starting, stopping, or changing treatment.
+      </p>
+    </section>
+
+    <section class="card" id="targets">
+      <h2>Four targets</h2>
+      <p>
+        The planned scope is four HIV-1 proteins. Listing a target does not mean a compound,
+        a docked pose, or a ranking exists yet.
+      </p>
+      <div class="grid">
+        <article class="target">
+          <h3>Protease</h3>
+          <p>Cleaves viral polyproteins into mature proteins. A long-standing drug target with public structures, bioactivity, and resistance annotation.</p>
+        </article>
+        <article class="target">
+          <h3>Reverse transcriptase</h3>
+          <p>Copies viral RNA into DNA. Target of nucleoside and non-nucleoside inhibitors, with densely documented resistance.</p>
+        </article>
+        <article class="target">
+          <h3>Integrase</h3>
+          <p>Inserts viral DNA into the host genome. Target of integrase strand-transfer inhibitors. Resistance remains an active problem.</p>
+        </article>
+        <article class="target">
+          <h3>Capsid</h3>
+          <p>Forms the viral core and takes part in trafficking. A newer inhibitor class, included so the same public-data workflow can be tried beyond the three classical enzymes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" id="methods">
+      <h2>Methods</h2>
+      <p>The workflow below is planned. None of it has been run for this project.</p>
+      <ul>
+        <li><strong>Public data.</strong> Bioactivity from <a href="https://www.ebi.ac.uk/chembl/">ChEMBL</a>, experimental structures from the <a href="https://www.rcsb.org/">Protein Data Bank</a>, and resistance annotations from the <a href="https://hivdb.stanford.edu/">Stanford HIV Drug Resistance Database (HIVDB)</a>. Access dates, identifiers, and source terms will travel with any curated table.</li>
+        <li><strong>Molecular docking.</strong> A reproducible protocol against public structures, treated as a geometric baseline rather than as evidence that a molecule works.</li>
+        <li><strong>ML activity models.</strong> Models fit only to public assay data. The split, the metric, and the cases where the model fails are part of the method.</li>
+        <li><strong>Resistance-aware candidate ranking.</strong> Activity estimates read together with HIVDB resistance annotations, so a molecule that looks active but maps onto known resistance liabilities is not treated as if those liabilities were absent.</li>
+        <li><strong>AI-assisted workflow.</strong> Language models may assist literature triage, code, and documentation. The researcher checks sources and outputs. Model text is not a result.</li>
+      </ul>
+      <p class="note">
+        No virus is designed, synthesized, or cultured. The project uses published databases and computational comparison only.
+      </p>
+    </section>
+
+    <section class="card" id="roadmap">
+      <h2>Roadmap</h2>
+      <p>Four phases, all planned. No phase is marked started or finished, and this page states no performance numbers.</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Phase</th>
+              <th>Name</th>
+              <th>Aim</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Data curation</td>
+              <td>Assemble public ChEMBL, PDB, and HIVDB records for the four targets. Document identifiers, access dates, filters, and redistribution terms.</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Baseline docking and ML models</td>
+              <td>Fix a docking protocol and simple activity models on the curated public sets. Publish the protocol, including where the baseline fails.</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Resistance-aware ranking</td>
+              <td>Rank candidates by predicted activity together with known resistance annotations. The list is a computational research output, not evidence of efficacy.</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Open report and release</td>
+              <td>Write a methods-first open report and release code and redistributable derived tables under the MIT License.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="open-science">
+      <h2>Open science</h2>
+      <ul>
+        <li>Independent work by Wonsang Jo in South Korea. No university, company, hospital, or funder affiliation.</li>
+        <li>Non-commercial. The license is MIT, copyright 2026 Wonsang Jo.</li>
+        <li>Inputs are public databases. Patient-identifiable data and unpublished proprietary sets are out of scope.</li>
+        <li>Where an upstream license does not allow redistribution, the derived table will not be added to this repository.</li>
+        <li>Methods, code, and negative findings are meant to be released with the same visibility as any ranking.</li>
+        <li>There are no results, preprints, or publications to cite. This page does not invent them.</li>
+      </ul>
+      <p>
+        Source and corrections: <a href="https://github.com/chrisjo-dev/Hiv-research">github.com/chrisjo-dev/Hiv-research</a>.
+      </p>
+    </section>
+
+    <section class="card" id="structure">
+      <h2>Planned repository structure</h2>
+      <p>
+        The repository currently holds this page, <code>README.md</code>, and <code>LICENSE</code>.
+        The directories below are the intended layout once work begins. They are not in the repository yet.
+      </p>
+      <pre>README.md
+index.html
+LICENSE
+data/            chembl/  pdb/  hivdb/
+notebooks/
+src/             docking/  models/  ranking/
+targets/         protease/  reverse-transcriptase/  integrase/  capsid/
+docs/</pre>
+    </section>
+  </main>
+
+  <footer>© 2026 Wonsang Jo · MIT License</footer>
+</body>
+</html>
