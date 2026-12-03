@@ -7,6 +7,7 @@
   <meta name="description" content="완치 임상시험이 남은 복제 가능한 HIV를 정확히 재지 못하는 문제에 대한 독립 계산 연구 계획. 조원상. 소속 기관 없음. 결과는 아직 없다.">
   <meta name="author" content="조원상 (Wonsang Jo)">
   <meta name="theme-color" content="#7f1d1d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%237f1d1d'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -40,6 +41,7 @@
     <nav class="toc" aria-label="목차">
       <ol>
         <li><a href="#question">연구 질문</a></li>
+        <li><a href="#chain">정보가 빠지는 경로</a></li>
         <li><a href="#evidence">근거</a></li>
         <li><a href="#assays">측정법</a></li>
         <li><a href="#theory">이론</a></li>
@@ -62,8 +64,8 @@
         널리 가정된 전제는, 온전한 프로바이러스(intact provirus)의 수가
         치료 중단 후 재출현까지의 시간을 예측한다는 것이다.
         아래 논문들은 그 전제를 뒷받침하지 않는다.
-        ACTG A5345의 만성 치료군에서는 Spearman r = −0.37 (P = 0.04)가 보고되었다.
-        더 큰 통합 분석에서는 온전한 HIV DNA가 재출현 지연과 연관되지 않았다.
+        ACTG A5345의 만성 치료군 가운데 IPDA 값이 있는 30명에서는 Spearman r = −0.37 (본문 P = 0.04)가 보고되었다.
+        더 큰 통합 분석에서는 온전한 HIV DNA와 재출현 지연의 유의한 연관이 없었다.
       </p>
       <p>이 저장소가 이어서 묻는 질문은 두 개이고, 둘 다 아직 답이 없다.</p>
       <ol>
@@ -77,12 +79,191 @@
       </p>
     </section>
 
+    <section class="card" id="chain">
+      <h2>측정이 정보를 잃는 경로</h2>
+      <p>
+        이 저장소의 문제는 완치 연구 전체가 아니다.
+        한 사람의 저장소에서 임상시험의 결론까지 가는 동안, 어디서 정보가 빠지고 어디가 왜곡되는가이다.
+      </p>
+      <figure class="fig" id="fig-chain">
+        <p class="fig-kicker">그림 1 · 도식</p>
+        <p class="fig-title">몸에 있는 것에서 재출현 결론까지</p>
+        <p class="fig-note">
+          길이는 그리지 않았다. 배율이나 곡선을 만든 것이 아니고, 이 저장소의 측정값도 아니다.
+          프로젝트 표시는 계획이다. 결과는 없다.
+        </p>
+        <div class="chain">
+          <article class="step">
+            <h3>1. 몸에 있는 것</h3>
+            <ul>
+              <li>중심은 휴지 기억 CD4 T세포이다. 림프절과 장에도 있다.</li>
+              <li>미세아교세포는 감염된 보고가 있다. 치료 중 복제 가능한 잠복 저장소인지는 확정되지 않았다.</li>
+              <li>프로바이러스의 대부분은 결함이다. 거의 전장 서열에서는 93%를 넘었다.</li>
+              <li>복제 가능한 잠복 감염 세포는 휴지 CD4 100만 개당 대략 1로 말해 왔다. 보고된 범위는 0.2–16.4/10<sup>6</sup>이다.</li>
+              <li>림프구의 98%를 넘는 부분은 조직에 있다. 혈액에는 1–2%만 있다.</li>
+            </ul>
+          </article>
+          <p class="loss">여기서 빠짐 · 혈액은 림프구의 일부를 담을 뿐이다</p>
+          <article class="step">
+            <h3>2. 채취하는 것</h3>
+            <p>혈액이다. 조직의 저장소는 이 튜브에 들어가지 않는다.</p>
+          </article>
+          <p class="loss">여기서 갈림 · 같은 혈액을 측정법마다 다르게 읽는다</p>
+          <article class="step">
+            <h3>3. 측정법이 내놓는 것</h3>
+            <ul>
+              <li>QVOA는 한 차례 활성화로 유도된 것만 센다. 저장소를 최대 60배 낮게 볼 수 있다.</li>
+              <li>IPDA는 앰플리콘 2개이다. 서열 다형성으로 실패한다. 13/46 (28%), 7/39 (18%). 결함을 온전한 것으로 넣을 수도 있다.</li>
+              <li>Q4PCR는 표적 4개이다. 같은 시료에서 IPDA보다 온전한 수가 약 40배 적었다.</li>
+              <li>총 HIV DNA는 결함을 포함해 센다. 복제 가능한 수보다 많다.</li>
+              <li>세포 연관 RNA(CA-RNA)는 전사를 센다. 결함 프로바이러스의 전사도 들어간다.</li>
+            </ul>
+          </article>
+          <aside class="plan-mark">
+            <p class="tag">프로젝트 1이 개입하는 곳 · 계획 · 결과 없음</p>
+            <p>
+              <a href="projects/ipda-q4-mismatch/index.html">IPDA / Q4 불일치</a>.
+              3번에서 서열 변이 때문에 측정이 실패하는 비율을 물을 계획이다.
+              실패율을 계산하지 않았다.
+            </p>
+          </aside>
+          <p class="loss">이 연결이 약하고 일관되지 않음</p>
+          <aside class="plan-mark">
+            <p class="tag">프로젝트 2가 개입하는 곳 · 계획 · 결과 없음</p>
+            <p>
+              <a href="projects/rebound-ceiling/index.html">재출현 예측의 상한</a>.
+              3번의 측정값과 4번의 재출현 시간 사이 상관이 어디까지 갈 수 있는지를 물을 계획이다.
+              그 상한을 계산하지 않았다.
+            </p>
+          </aside>
+          <article class="step">
+            <h3>4. 알고 싶은 것</h3>
+            <p>치료를 멈춘 뒤 바이러스가 돌아오기까지 시간. 보고된 연결은 약하고, 연구마다 다르다.</p>
+            <ul>
+              <li>A5345 만성 치료, 온전한 DNA. Spearman r = −0.37, P = 0.04. IPDA 값이 있는 30명.</li>
+              <li>통합 분석 75명. 온전한 HIV DNA와 재출현 지연의 유의한 연관은 없었다.</li>
+              <li>Lu 등. 투여 전 온전한 수와 재출현 시점의 P = 0.69. 상관계수는 여기 없다.</li>
+            </ul>
+          </article>
+        </div>
+        <figcaption class="fig-cap">
+          출처.
+          조직과 혈액: 순환 림프구 1–2%, 조직의 림프구는 98%를 넘는다. 미세아교세포를 포함한 대식세포가 치료 중 잠복 저장소인지는 확정하지 않았다.
+          <a href="https://www.jci.org/articles/view/80567">Massanella와 Richman, <cite>JCI</cite> 2016</a>.
+          같은 종설은 잠복 감염 빈도를 CD4 10<sup>5</sup>–10<sup>8</sup>개당 1로 더 넓게 적는다.
+          약 1/10<sup>6</sup>은 그 자릿수의 오래된 추정이고, 보고된 범위는 휴지 CD4 10<sup>6</sup>개당 0.2–16.4이다.
+          <a href="https://doi.org/10.1126/science.278.5341.1295">Finzi 등, <cite>Science</cite> 1997</a>.
+          이 수는 IPDA의 온전한 프로바이러스 수와 같지 않다.
+          결함 93% 초과는 거의 전장 증폭의 결과이다.
+          <a href="https://www.nature.com/articles/nm.4156">Bruner 등, <cite>Nature Medicine</cite> 2016</a>.
+          그 증폭은 전장 프로바이러스의 약 70%를 놓치므로, 93%를 몸 전체의 확정 비율로 읽지 않는다.
+          <a href="https://pubmed.ncbi.nlm.nih.gov/36074794/">White 등, <cite>PLoS Pathogens</cite> 2022</a>.
+          QVOA 최대 60배:
+          <a href="https://pubmed.ncbi.nlm.nih.gov/24243014/">Ho 등, <cite>Cell</cite> 2013</a>.
+          IPDA 실패 13/46과 7/39:
+          <a href="https://doi.org/10.1038/s41467-020-20442-3">Kinloch 등, 2021</a>,
+          <a href="https://journals.asm.org/doi/10.1128/jvi.01986-20">Gaebler 등, 2021</a>.
+          약 40배와, 결함을 온전한 것으로 넣는 오분류:
+          <a href="https://pubmed.ncbi.nlm.nih.gov/37443365/">Reeves 등, 2023</a>.
+          초록은 약 40배, 본문의 중앙값은 42배이고 짝마다 범위가 매우 넓다.
+          CA-RNA가 결함 프로바이러스의 전사도 반영한다는 서술은
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10967395/">Li 등, 2024</a>.
+          4번의 세 결과는 Li 등 2024, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13245417/">Ma 등, <cite>Immunity</cite> 2026</a>,
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6275529/">Lu 등, <cite>PNAS</cite> 2018</a>.
+          재출현 상관의 나머지는 그림 2에 있다.
+        </figcaption>
+      </figure>
+    </section>
+
     <section class="card" id="evidence">
       <h2>재출현과 치료 후 통제</h2>
       <p>
         음의 상관(r &lt; 0)은 측정값이 클수록 재출현이 빠르다는 방향이다.
         위험비(HR)가 1보다 크면, 그 모형에서 측정값이 높을수록 사건이 빠르다.
       </p>
+      <figure class="fig" id="fig-corr">
+        <p class="fig-kicker">그림 2 · 출판된 계수만</p>
+        <p class="fig-title">재출현까지의 시간과 측정값. 약하고, 같은 축에 놓이지 않는다</p>
+        <p class="fig-note">
+          막대는 Li 등이 보고한 Spearman r 세 개의 절댓값이다. 0에서 −1까지이고, 신뢰구간은 논문에 없어 그리지 않았다.
+          사람마다의 점은 없다. 아래 세 칸과 위험비는 상관계수가 아니므로 막대에 넣지 않았다.
+        </p>
+        <div class="rchart" role="img" aria-labelledby="corr-sum">
+          <p id="corr-sum" class="sr-only">
+            Li 2024. 초기 치료 잔존 바이러스혈증 Spearman r −0.68, P 0.02, 12명.
+            만성 치료 온전한 DNA r −0.37, P 0.04, IPDA가 있는 30명.
+            전체의 스플라이싱되지 않은 세포 연관 RNA r −0.26, P 0.08, 45명. P 0.08은 유의하지 않다.
+          </p>
+          <div class="rrow">
+            <p class="rlabel">초기 치료 · 잔존 바이러스혈증 (iSCA) · n = 12 · P = 0.02</p>
+            <div class="rtrack">
+              <div class="rbar" aria-hidden="true"><span class="rfill" style="width:68%"></span></div>
+              <span class="rval">−0.68</span>
+            </div>
+          </div>
+          <div class="rrow">
+            <p class="rlabel">만성 치료 · IPDA 온전한 DNA · n = 30 · P = 0.04</p>
+            <div class="rtrack">
+              <div class="rbar" aria-hidden="true"><span class="rfill" style="width:37%"></span></div>
+              <span class="rval">−0.37</span>
+            </div>
+          </div>
+          <div class="rrow">
+            <p class="rlabel">전체 · 스플라이싱되지 않은 CA-RNA · n = 45 · P = 0.08 · 유의하지 않음</p>
+            <div class="rtrack">
+              <div class="rbar" aria-hidden="true"><span class="rfill soft" style="width:26%"></span></div>
+              <span class="rval">−0.26</span>
+            </div>
+          </div>
+          <p class="axis" aria-hidden="true"><span>0</span><span>Spearman r</span><span>−1</span></p>
+        </div>
+        <div class="cards-3">
+          <article class="mini">
+            <h3>Ma 등 2026</h3>
+            <p>n = 75. 온전한 HIV DNA와 재출현 지연의 유의한 연관은 없었다. 상관계수는 보고에서 여기로 옮기지 않았다. 막대를 0에 두지 않는다.</p>
+          </article>
+          <article class="mini">
+            <h3>Lu 등 2018</h3>
+            <p>투여 전 온전한 수와 재출현 시점의 P = 0.69. 상관계수는 없다. 12명 연구이고, 정량 분석에서는 시료가 부족한 1명을 뺐다.</p>
+          </article>
+          <article class="mini">
+            <h3>Sharaf 등 2018</h3>
+            <p>총 프로바이러스 수는 치료 후 통제를 가렸다. 온전한 수는 그 기준이 되지 못했다. 계수 막대는 없다. 중앙값이 같다는 뜻은 아니다.</p>
+          </article>
+        </div>
+        <div class="hr-scale">
+          <p class="rlabel">Williams 등 2014 · 다른 통계 · 총 HIV-1 DNA · 온전한 DNA가 아님 · n = 46</p>
+          <div class="hr-track" role="img" aria-label="위험비 2.68, 95% 신뢰구간 1.31에서 5.48. 눈금은 위험비 1에서 6까지.">
+            <span class="hr-one" style="left:0"></span>
+            <span class="hr-ci" style="left:6.2%; width:83.4%"></span>
+            <span class="hr-point" style="left:33.6%"></span>
+          </div>
+          <p class="axis" aria-hidden="true"><span>HR 1 · 차이 없음</span><span>2.68 (1.31–5.48)</span><span>눈금 끝 6</span></p>
+          <p class="fig-note">눈금은 위험비 1부터 6까지이다. 점은 2.68, 막대는 95% 신뢰구간이다. p = 0.0069. Spearman r 축과 비교하지 않는다.</p>
+        </div>
+        <figcaption class="fig-cap">
+          출처.
+          세 Spearman r은
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10967395/">Li 등, <cite>JCI Insight</cite> 2024</a>의
+          본문 값이다. 온전한 DNA의 표는 n = 30, P = 0.044이고 본문은 P = 0.04이다.
+          CA-RNA는 스플라이싱되지 않은 세포 연관 RNA이고, 전체 45명의 r = −0.26, P = 0.08이다.
+          iSCA의 표는 P = 0.015이고 본문은 P = 0.02이다.
+          유의한 연관이 없다는 문장은
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13245417/">Ma 등, <cite>Immunity</cite> 2026</a>.
+          덴마크 세 코호트에서 온전한 DNA의 경향은 방향이 달랐고, 어느 쪽도 유의하지 않았다.
+          P = 0.69는
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6275529/">Lu 등, <cite>PNAS</cite> 2018</a>.
+          위험비는
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4199415/">Williams 등, <cite>eLife</cite> 2014</a>의
+          400 copies/mL 재출현, CD4를 함께 넣은 다변량 Cox 모형. 154명 전체의 계산이 아니다.
+          치료 후 통제는
+          <a href="https://pubmed.ncbi.nlm.nih.gov/30024859/">Sharaf 등, <cite>JCI</cite> 2018</a>.
+          총 4개/10<sup>6</sup> PBMC를 넘는 사람은 비통제자의 81%, 통제자는 0명이었다.
+          온전한 수의 중앙값도 약 7배 낮았다(0.04 대 0.28/10<sup>6</sup> PBMC, P &lt; 0.05).
+          그 7배는 분류 기준이 온전한 수가 아니었다는 말과 함께 읽는다. 이 그림의 막대는 그 7배가 아니다.
+        </figcaption>
+      </figure>
+      <p class="scroll-hint">좁은 화면에서는 아래 표를 옆으로 밀어 읽습니다.</p>
       <div class="table-scroll">
         <table>
           <thead>
@@ -96,22 +277,22 @@
             <tr>
               <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10967395/">Li 등, <cite>JCI Insight</cite> 2024</a></td>
               <td>ACTG A5345. 평가 가능한 45명(만성 치료 33명, 초기 치료 12명). 재출현 중앙값 22일(범위 13–230일). 시점은 혈장 HIV RNA 1,000 copies/mL 이상</td>
-              <td>만성 치료군에서 IPDA 온전한 프로바이러스 DNA와 재출현 시간의 Spearman r = −0.37, P = 0.04. 전체에서 총 세포 연관 RNA r = −0.26, P = 0.08. 초기 치료군에서 잔존 바이러스혈증(integrase single-copy assay, iSCA) r = −0.68, P = 0.02</td>
+              <td>만성 치료군 중 IPDA 값이 있는 30명에서 온전한 프로바이러스 DNA와 재출현 시간의 Spearman r = −0.37. 본문 P = 0.04, 표 P = 0.044. 전체 45명에서 스플라이싱되지 않은 세포 연관 RNA(unspliced CA-RNA) r = −0.26, P = 0.08. 초기 치료 12명에서 잔존 바이러스혈증(integrase single-copy assay, iSCA) r = −0.68. 본문 P = 0.02, 표 P = 0.015</td>
             </tr>
             <tr>
               <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13245417/">Ma 등, <cite>Immunity</cite> 2026</a></td>
               <td>75명. A5345 41명과 덴마크 코호트 3개(CLEAR, TEACH, REDUC) 34명</td>
-              <td>온전한 HIV DNA는 재출현 지연과 연관되지 않았다</td>
+              <td>온전한 HIV DNA와 재출현 지연의 유의한 연관은 없었다. 덴마크 세 코호트에서 경향의 방향은 달랐고, 어느 코호트도 유의하지 않았다. 상관계수는 여기 없다</td>
             </tr>
             <tr>
               <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6275529/">Lu 등, <cite>PNAS</cite> 2018</a></td>
               <td>광범위 중화항체(bNAb) 투여 후 치료 중단, 12명</td>
-              <td>투여 전 온전한 프로바이러스 수는 재출현 시점과 상관하지 않았다 (P = 0.69). 재출현 혈장 서열은 대체로 온전한 프로바이러스들의 재조합으로 설명되었다</td>
+              <td>투여 전 온전한 프로바이러스 수는 재출현 시점과 상관하지 않았다 (P = 0.69). 상관계수는 논문이 여기 해당하는 자리에 적지 않았다. 정량 분석에서는 시료가 부족한 참가자 1명을 뺐다. 재출현 혈장 서열은 대체로 온전한 프로바이러스들의 재조합으로 설명되었다</td>
             </tr>
             <tr>
               <td><a href="https://pubmed.ncbi.nlm.nih.gov/30024859/">Sharaf 등, <cite>JCI</cite> 2018</a></td>
               <td>치료 후 통제(post-treatment control)</td>
-              <td>총 프로바이러스 수는 치료 후 통제를 예측했다. 온전한 프로바이러스 수는 예측하지 못했다. 그 대비의 상관계수는 이 페이지에 없다</td>
+              <td>총 프로바이러스 수가 지속 관해를 가렸다. 10<sup>6</sup> PBMC당 총 4개를 넘는 사람은 비통제자의 81%, 치료 후 통제자는 0명이었다. 온전한 수는 그 기준이 되지 못했다. 온전한 수의 중앙값도 약 7배 낮았다(0.04 대 0.28/10<sup>6</sup> PBMC, P &lt; 0.05). ‘예측하지 못했다’는 중앙값이 같다는 뜻이 아니다. 그 대비의 상관계수는 이 페이지에 없다</td>
             </tr>
             <tr>
               <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4199415/">Williams 등, <cite>eLife</cite> 2014</a></td>
@@ -122,12 +303,12 @@
         </table>
       </div>
       <p>
-        Li 등의 만성 치료군 상관은 전제가 기대하는 방향이고 P = 0.04이다.
+        Li 등의 만성 치료군 상관은 전제가 기대하는 방향이고, IPDA 값이 있는 30명에서 P = 0.04이다.
         그 한 결과를 전제가 성립하는 근거로 두지 않는다.
-        같은 논문에서 세포 연관 RNA의 전체 상관은 P = 0.08이었다.
-        Ma 등은 온전한 HIV DNA가 재출현 지연과 연관되지 않았다고 보고했다.
+        같은 논문에서 스플라이싱되지 않은 세포 연관 RNA의 전체 상관은 P = 0.08이었다.
+        Ma 등은 온전한 HIV DNA와 재출현 지연의 유의한 연관을 보지 못했다. 코호트마다 경향의 방향은 달랐다.
         Lu 등에서는 P = 0.69였다.
-        Sharaf 등에서는 총 프로바이러스 수가 치료 후 통제를 예측하고, 온전한 수는 예측하지 못했다.
+        Sharaf 등에서는 총 프로바이러스 수가 치료 후 통제를 가렸고, 온전한 수는 그 기준이 되지 못했다. 온전한 수의 중앙값도 낮았다.
         Williams 등의 예측 인자는 온전한 DNA가 아니라 중단 시점의 총 HIV-1 DNA였다.
       </p>
     </section>
@@ -135,9 +316,84 @@
     <section class="card" id="assays">
       <h2>측정법이 서로 다르다</h2>
       <p>
-        온전한 DNA를 세는 법, 바이러스를 길러 세는 법, 거의 전장 서열이
+        온전한 DNA를 세는 법, 바이러스를 길러 세는 법, 거의 전장 서열을 읽는 법이
         같은 저장소를 같은 수로 읽지 않는다. 아래도 모두 출판된 결과이다.
       </p>
+      <figure class="fig" id="fig-assays">
+        <p class="fig-kicker">그림 3 · 측정법 비교</p>
+        <p class="fig-title">무엇을 세는가, 그리고 어디로 기우는가</p>
+        <p class="fig-note">
+          배수가 있는 칸만 숫자를 적었다. 배수가 없는 측정법은 도식이다.
+          60배, 40배, 70%는 단위가 달라 한 축에 놓지 않았다. 반감기 두 개는 감쇠 곡선이 아니다.
+        </p>
+        <div class="assay-grid">
+          <article class="assay">
+            <h3>QVOA</h3>
+            <p class="chip">한 차례에 유도된 복제 가능 바이러스 · 낮게 셀 수 있음</p>
+            <p class="num">최대 60배 낮게</p>
+            <p>Ho 등 2013. 막대로 60을 늘여 그리지 않았다.</p>
+          </article>
+          <article class="assay">
+            <h3>IPDA</h3>
+            <p class="chip">앰플리콘 2개 · 실패하면 0 · 결함을 온전한 것으로 넣을 수도 있음</p>
+            <p class="num">QVOA와 Pearson r = 0.48</p>
+            <p>p = 0.003, n = 35. Bruner 등 2019. 방향이 하나여서 화살표 하나로 줄이지 않았다.</p>
+          </article>
+          <article class="assay">
+            <h3>Q4PCR / Q4ddPCR</h3>
+            <p class="chip">표적 4개 · 같은 시료에서 IPDA보다 적게</p>
+            <p class="num">온전한 수 약 40배 적음</p>
+            <p>반감기 108개월(IPDA)과 65개월(Q4PCR). Reeves 등 2023. Q4ddPCR는 99개 중 93개(94%)를 정량했다. Scheck 등 2026.</p>
+          </article>
+          <article class="assay">
+            <h3>FLIPS와 거의 전장 서열</h3>
+            <p class="chip">바깥의 긴 PCR · 전장을 놓침</p>
+            <p class="num">전장의 약 70%를 놓침</p>
+            <p>White 등 2022. ‘온전한’의 정의는 실험실마다 다르다. 70%는 놓친 비율이지 다른 칸의 배수와 같은 축이 아니다.</p>
+          </article>
+          <article class="assay">
+            <h3>총 HIV DNA</h3>
+            <p class="chip">결함을 포함 · 복제 가능 수보다 많음</p>
+            <p>과다의 배수는 이 칸에 그리지 않았다. 결함이 대부분이라는 서술은 그림 1의 출처에 있다.</p>
+          </article>
+          <article class="assay">
+            <h3>CA-RNA</h3>
+            <p class="chip">전사 · 저장소 크기가 아님</p>
+            <p>스플라이싱되지 않은 세포 연관 RNA. 결함 프로바이러스의 전사도 반영한다. Li 등 2024. 재출현과의 r은 그림 2에 있다.</p>
+          </article>
+          <article class="assay">
+            <h3>TILDA</h3>
+            <p class="chip">도식 · 배수 없음</p>
+            <p>유도된 tat/rev 다중 스플라이싱 RNA를 세는 방법이다. 이 저장소가 인용한 논문에 과소·과다의 배수가 없어 길이를 그리지 않았다.</p>
+          </article>
+          <article class="assay">
+            <h3>통합 위치 분석</h3>
+            <p class="chip">도식 · 개수가 아님</p>
+            <p>프로바이러스가 꽂힌 자리와 클론을 본다. 온전한 저장소의 크기를 세는 법이 아니다. 비교 배수는 없다.</p>
+          </article>
+          <article class="assay">
+            <h3>단일세포 다중오믹스</h3>
+            <p class="chip">도식 · 개수가 아님</p>
+            <p>어느 세포가 프로바이러스를 가졌는지, 그 세포의 상태를 본다. 집단의 온전한 수를 대신하는 막대는 없다.</p>
+          </article>
+        </div>
+        <figcaption class="fig-cap">
+          출처.
+          QVOA 최대 60배:
+          <a href="https://pubmed.ncbi.nlm.nih.gov/24243014/">Ho 등, <cite>Cell</cite> 2013</a>.
+          IPDA–QVOA Pearson r = 0.48 (p = 0.003, n = 35). 그림에는 시료 36개가 있고 상관은 35개이다.
+          <a href="https://pubmed.ncbi.nlm.nih.gov/30700913/">Bruner 등, <cite>Nature</cite> 2019</a>.
+          IPDA가 Q4PCR보다 온전한 프로바이러스를 약 40배 많이 측정했다. 본문 중앙값은 42배이고, 짝의 범위는 0.2배에서 약 3.9만 배까지이다. 40배를 상수로 읽지 않는다.
+          평균 온전한 반감기는 108개월과 65개월이다.
+          <a href="https://pubmed.ncbi.nlm.nih.gov/37443365/">Reeves 등, <cite>Nature Communications</cite> 2023</a>.
+          Q4ddPCR 93/99:
+          <a href="https://www.nature.com/articles/s41467-026-69413-0">Scheck 등, <cite>Nature Communications</cite> 2026</a>.
+          바깥 PCR이 전장의 약 70%를 놓침:
+          <a href="https://pubmed.ncbi.nlm.nih.gov/36074794/">White 등, <cite>PLoS Pathogens</cite> 2022</a>.
+          TILDA, 통합 위치, 단일세포 칸은 비교 배수가 없어 도식으로만 두었다.
+        </figcaption>
+      </figure>
+      <p class="scroll-hint">좁은 화면에서는 아래 표를 옆으로 밀어 읽습니다.</p>
       <div class="table-scroll">
         <table>
           <thead>
@@ -150,7 +406,7 @@
           <tbody>
             <tr>
               <td>IPDA와 QVOA</td>
-              <td>상관 r = 0.48 (p = 0.003, n = 35)</td>
+              <td>Pearson r = 0.48 (p = 0.003, n = 35). 그림의 시료는 36개이고 상관에 넣은 시료는 35개이다</td>
               <td><a href="https://pubmed.ncbi.nlm.nih.gov/30700913/">Bruner 등, <cite>Nature</cite> 2019</a></td>
             </tr>
             <tr>
@@ -180,7 +436,7 @@
             </tr>
             <tr>
               <td>현재의 불일치 기준</td>
-              <td>실험적 실패를 예측한 민감도 18–53%</td>
+              <td>실험적 성공을 예측한 민감도 18–53% (정의 1·2·3이 53%, 47%, 18%). 특이도는 67%, 67%, 100%. 실패를 예측한 민감도가 아니다</td>
               <td><a href="https://pubmed.ncbi.nlm.nih.gov/41305478/">Arikatla 등, <cite>Viruses</cite> 2025</a></td>
             </tr>
             <tr>
@@ -201,6 +457,80 @@
           </tbody>
         </table>
       </div>
+      <figure class="fig" id="fig-dropout">
+        <p class="fig-kicker">그림 4 · IPDA가 서열에서 빠지는 이유</p>
+        <p class="fig-title">다형성으로 측정이 실패하고, 지금의 불일치 기준은 성공을 잘 맞히지 못한다</p>
+        <p class="fig-note">
+          이 그림이 프로젝트 1의 이유이다. 프로젝트 1의 예측 실패율은 아직 없다.
+          막대는 출판된 비율만 쓴다.
+        </p>
+        <div class="rchart">
+          <div class="rrow">
+            <p class="rlabel">Kinloch 등 2021 · 북미 아형 B · 실패 13/46 · 실패가 아닌 사람 33명</p>
+            <div class="rtrack">
+              <div class="rbar" aria-hidden="true"><span class="rfill" style="width:28.3%"></span></div>
+              <span class="rval">28%</span>
+            </div>
+          </div>
+          <div class="rrow">
+            <p class="rlabel">Gaebler 등 2021 · 증폭 실패 7/39 · 나머지 32명</p>
+            <div class="rtrack">
+              <div class="rbar" aria-hidden="true"><span class="rfill" style="width:17.9%"></span></div>
+              <span class="rval">18%</span>
+            </div>
+          </div>
+          <p class="axis" aria-hidden="true"><span>0%</span><span>그 코호트에서 IPDA가 실패한 비율</span><span>100%</span></p>
+        </div>
+        <p class="fig-note">13건 모두 프로브 불일치 또는 프라이머 3′ 말단 불일치였다. 7건 전부가 3′ 말단 불일치였다고 Gaebler 등은 적지 않았다. 28%와 18%는 저장소가 0인 비율이 아니다.</p>
+        <div class="pair">
+          <article class="stat">
+            <b>ρ = 0.03</b>
+            <p>실패를 빼기 전. IPDA–QVOA. p = 0.83. Kinloch 등 2021.</p>
+          </article>
+          <p class="arrow" aria-hidden="true">→</p>
+          <article class="stat">
+            <b>ρ = 0.35</b>
+            <p>실패 13건을 뺀 뒤. p = 0.07. 유의 기준으로 넘지 않는다. 상관이 회복되었다는 뜻이 아니다.</p>
+          </article>
+        </div>
+        <div class="rchart" style="margin-top:0.8rem">
+          <p class="rlabel">Arikatla 등 2025 · eCLEAR 23시료 · 불일치 기준이 실험적 성공을 맞힌 민감도</p>
+          <div class="rrow">
+            <p class="rlabel">정의 1 · 민감도 53% · 특이도 67%</p>
+            <div class="rtrack">
+              <div class="rbar" aria-hidden="true"><span class="rfill" style="width:53%"></span></div>
+              <span class="rval">53%</span>
+            </div>
+          </div>
+          <div class="rrow">
+            <p class="rlabel">정의 2 · 3′ 끝 두 염기를 더 봄 · 민감도 47% · 특이도 67%</p>
+            <div class="rtrack">
+              <div class="rbar" aria-hidden="true"><span class="rfill" style="width:47%"></span></div>
+              <span class="rval">47%</span>
+            </div>
+          </div>
+          <div class="rrow">
+            <p class="rlabel">정의 3 · 완전 일치만 통과 · 민감도 18% · 특이도 100%</p>
+            <div class="rtrack">
+              <div class="rbar" aria-hidden="true"><span class="rfill soft" style="width:18%"></span></div>
+              <span class="rval">18%</span>
+            </div>
+          </div>
+          <p class="axis" aria-hidden="true"><span>0%</span><span>실험적 성공을 맞힌 비율</span><span>100%</span></p>
+        </div>
+        <figcaption class="fig-cap">
+          출처.
+          13/46 (28%), 13건 모두의 프로브 또는 프라이머 3′ 말단 불일치, 시험한 11건 모두에서 복제 가능한 바이러스 회수,
+          실패를 빼면 Spearman ρ가 0.03 (p = 0.83)에서 0.35 (p = 0.07):
+          <a href="https://doi.org/10.1038/s41467-020-20442-3">Kinloch 등, <cite>Nature Communications</cite> 2021</a>.
+          7/39 (18%)는 증폭 실패이다. 별도로 4/39 (10.3%)는 신호가 줄었다. 그 4건은 이 막대에 넣지 않았다.
+          <a href="https://journals.asm.org/doi/10.1128/jvi.01986-20">Gaebler 등, <cite>Journal of Virology</cite> 2021</a>.
+          민감도 53%, 47%, 18%와 특이도 67%, 67%, 100%는 실험적 성공과 실패를 eCLEAR 23시료로 본 값이다.
+          민감도는 성공을 맞힌 비율이다.
+          <a href="https://pubmed.ncbi.nlm.nih.gov/41305478/">Arikatla 등, <cite>Viruses</cite> 2025</a>.
+          같은 논문의 FRESH 시료는 실패가 없어 특이도를 계산하지 못했고, 성공 예측 민감도는 60%, 60%, 0%였다. 그 세 값은 위 막대에 넣지 않았다.
+        </figcaption>
+      </figure>
     </section>
 
     <section class="card" id="theory">
@@ -209,7 +539,7 @@
       <ul>
         <li><a href="https://www.pnas.org/doi/10.1073/pnas.1406663111">Hill 등, <cite>PNAS</cite> 2014</a>. 대부분의 사람이 1년 동안 재출현 없이 지내려면 저장소를 약 2000배 줄여야 한다는 추정.</li>
         <li><a href="https://journals.plos.org/plospathogens/article?id=10.1371%2Fjournal.ppat.1005000">Pinkevych 등, <cite>PLoS Pathogens</cite> 2015</a>. 재활성화가 약 6일(5.1–7.6일)에 한 번이라는 추정. 약 1년을 기대하려면 50–70배 감소가 필요하다는 추정.</li>
-        <li><a href="https://pubmed.ncbi.nlm.nih.gov/31650954/">Pinkevych 등, <cite>eLife</cite> 2019</a>. SIV에서 DNA가 100배 늘어도 재활성화 빈도는 2배만 늘었다.</li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/31650954/">Pinkevych 등, <cite>eLife</cite> 2019</a>. SIV에서 PBMC DNA가 약 100배 높은 것과 재활성화 빈도가 약 2배인 것이 연관되었다. 기울기로 다시 맞춘 값이 아니다.</li>
       </ul>
       <p>
         DNA 양이 크게 달라도 재활성화 빈도는 조금만 달라질 수 있다.
@@ -221,7 +551,8 @@
     <section class="card" id="projects">
       <h2>계획된 두 프로젝트</h2>
       <p>
-        코드, 그림, 적합된 계수, 예측 실패율, 시뮬레이션 출력은 없다.
+        코드, 적합된 계수, 예측 실패율, 시뮬레이션 출력은 없다.
+        이 페이지의 그림은 인용한 논문의 값과 계획의 도식이다.
         주 수는 작업량의 대략적인 추정이다. 시작일이나 종료일이 아니고, 어느 쪽도 시작하지 않았다.
       </p>
       <div class="grid">
@@ -229,13 +560,13 @@
           <h3>1. IPDA / Q4 불일치</h3>
           <p>주 프로젝트. 예상 6–10주. 공개 서열에서 프라이머·프로브 불일치의 위치와 개수를 센다. 3′ 말단에 가중치를 둘 수 있는 결합 실패 모형을, 위에 인용한 실패 사례에 맞추고 확인한다. 가중치와 자료 분할은 아직 정하지 않았다. 아형과 지역별 예측 실패율을 정리하고 축퇴 프라이머를 제안할 계획이다.</p>
           <p>새 프라이머의 실험 확인은 습식 실험이 필요하다. 그 공동연구자는 이 프로젝트에 없다.</p>
-          <p><a href="projects/ipda-q4-mismatch/README.md">프로젝트 1 작업 문서</a></p>
+          <p><a href="projects/ipda-q4-mismatch/index.html">프로젝트 1 페이지</a> · <a href="projects/ipda-q4-mismatch/README.md">작업 문서</a></p>
         </article>
         <article class="target">
           <h3>2. 재출현 예측의 상한</h3>
           <p>병렬 프로젝트. 예상 4–8주. 외부 데이터 파일이 필요 없다. 사람마다 다른 재활성화 속도와 증식, 푸아송 계수 잡음, 측정 실패율을 넣고, 측정된 저장소 크기와 재출현 시간의 상관이 어디까지 올라가는지 묻는다.</p>
           <p>분포와 기본 실패율은 아직 정하지 않았다. r ≈ −0.37이 측정의 한계인지 생물학의 한계인지는 결과로만 답한다. 그 결과는 없다.</p>
-          <p><a href="projects/rebound-ceiling/README.md">프로젝트 2 작업 문서</a></p>
+          <p><a href="projects/rebound-ceiling/index.html">프로젝트 2 페이지</a> · <a href="projects/rebound-ceiling/README.md">작업 문서</a></p>
         </article>
       </div>
     </section>
@@ -252,7 +583,7 @@
       <h3>지금 받지 않는 자료</h3>
       <ul>
         <li>A5345 개인 수준 자료는 SDAC(Statistical and Data Analysis Center)에 요청하고 ACTG 승인이 필요하다.</li>
-        <li>Einkauf 2022 프로바이러스 서열은 공개되어 있지 않고, 데이터 사용 계약(data use agreement)이 필요하다.</li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8809251/">Einkauf 등, <cite>Cell</cite> 2022</a>의 프로바이러스 서열은 참가자 보호 때문에 공개되어 있지 않고, 코드화된 조직 협약이 필요하다. 통합 위치와 전사 활성은 논문 보충표에 있다. 같은 논문이 올린 GEO는 아래의 공개 자원이며, 서열 자체가 아니다.</li>
       </ul>
       <p>
         기관 서명은 소속이 없으면 받기 어려울 수 있다.

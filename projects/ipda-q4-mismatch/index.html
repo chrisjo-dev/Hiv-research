@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>프로젝트 1. IPDA / Q4 불일치 (계획)</title>
+  <meta name="description" content="IPDA와 Q4 프라이머·프로브 불일치를 아형과 지역별로 보려는 계산 연구 계획. 조원상. 소속 없음. 결과는 없다.">
+  <meta name="author" content="조원상 (Wonsang Jo)">
+  <meta name="theme-color" content="#7f1d1d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%237f1d1d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <a class="skip" href="#content">본문으로 이동</a>
+  <header>
+    <div class="wrap">
+      <p class="kicker">프로젝트 1 · 주 프로젝트 · 계획</p>
+      <h1>IPDA / Q4 불일치</h1>
+      <p class="deck">
+        공개 서열에서 프라이머·프로브가 어디서 어긋나는지 세고,
+        그 어긋남이 측정 실패를 얼마나 맞히는지 물을 계획이다.
+        서열을 받지 않았고, 코드를 쓰지 않았고, 결과가 없다.
+      </p>
+      <p class="byline">
+        조원상 (Wonsang Jo) · 독립 연구자 · 대한민국 · 소속 기관 없음 · 습식 실험실 없음<br>
+        <a href="../../index.html">연구 질문</a>
+        ·
+        <a href="README.md">작업 문서</a>
+      </p>
+      <ul class="pills">
+        <li>계획</li>
+        <li>시작하지 않음</li>
+        <li>결과 없음</li>
+        <li>계산만</li>
+        <li>예상 6–10주 · 일정 아님</li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="content">
+    <nav class="toc" aria-label="목차">
+      <ol>
+        <li><a href="../../index.html">연구 질문</a></li>
+        <li><a href="../../index.html#fig-dropout">실패 비율 그림</a></li>
+        <li><a href="#why">왜 이 질문인가</a></li>
+        <li><a href="#pipe">계획된 절차</a></li>
+        <li><a href="#data">자료</a></li>
+        <li><a href="#limits">한계</a></li>
+      </ol>
+    </nav>
+
+    <section class="card" id="why">
+      <h2>질문</h2>
+      <p class="question">IPDA와 Q4의 프라이머·프로브는 아형과 지역에 따라 얼마나 자주 서열에 안 맞는가.</p>
+      <p>
+        공개된 실패 사례에 맞춘 결합 실패 모형으로 그 비율을 예측할 수 있는지도 묻는다.
+        그 예측이 축퇴 프라이머(degenerate primer) 제안을 어디까지 뒷받침하는지는 그다음 질문이다.
+        셋 다 답이 없다.
+      </p>
+      <p>
+        실험으로 새 프라이머를 확인하는 일은 이 프로젝트에 없다.
+        그 확인은 습식 실험이 필요하고, 이 저장소에는 습식 실험 공동연구자가 없다.
+      </p>
+      <p>
+        출판된 실패 비율은
+        <a href="../../index.html#fig-dropout">연구 질문 페이지의 그림 4</a>에 있다.
+        북미 아형 B에서 13/46 (28%), 다른 코호트에서 7/39 (18%).
+        지금의 불일치 기준이 실험적 성공을 맞힌 민감도는 18–53%였다.
+        그 민감도는 실패를 맞힌 비율이 아니다.
+      </p>
+    </section>
+
+    <section class="card" id="pipe">
+      <h2>계획된 절차</h2>
+      <figure class="fig" id="fig-pipe-1">
+        <p class="fig-kicker">이 페이지의 그림 · 프로젝트 1 · 도식</p>
+        <p class="fig-title">아직 실행하지 않은 파이프라인</p>
+        <p class="fig-note">
+          절차의 순서만 그렸다. 예측 실패율, 적합된 가중치, 축퇴 서열은 없다.
+          그림 4의 숫자는 인용한 논문의 값이고, 이 파이프라인의 출력이 아니다.
+        </p>
+        <ol class="pipe">
+          <li class="pipe-step">
+            <span class="n">1</span>
+            <div>
+              <h3>프라이머·프로브 서열을 논문에서 옮긴다</h3>
+              <p>이 페이지에 서열을 미리 적지 않는다. 옮기는 순간 출처 문장과 함께 기록한다.</p>
+            </div>
+          </li>
+          <li class="pipe-step">
+            <span class="n">2</span>
+            <div>
+              <h3>공개 서열을 받는다</h3>
+              <p>원본 파일은 커밋하지 않는다. 접근 날짜와 검색 조건은 그때 데이터 문서에 적는다.</p>
+            </div>
+          </li>
+          <li class="pipe-step">
+            <span class="n">3</span>
+            <div>
+              <h3>결합 자리에서 불일치의 개수와 위치를 센다</h3>
+              <p>3′ 말단을 따로 표시한다. 이 단계는 세기이지, 실패 예측이 아니다.</p>
+            </div>
+          </li>
+          <li class="pipe-step">
+            <span class="n">4</span>
+            <div>
+              <h3>위치와 개수에 가중치를 둔 결합 실패 모형을 만든다</h3>
+              <p>맞추는 사례와 확인하는 사례의 분할은 모형을 보기 전에 문서로 고정한다. 지금은 고정하지 않았다. 가중치의 숫자도 없다.</p>
+            </div>
+          </li>
+          <li class="pipe-step">
+            <span class="n">5</span>
+            <div>
+              <h3>공개된 실패 사례로 확인한다</h3>
+              <p>Kinloch 등 2021, Gaebler 등 2021, Lee 등 2024, Arikatla 등 2025. 이 목록 밖의 실패율을 검증 정답으로 만들지 않는다.</p>
+            </div>
+          </li>
+          <li class="pipe-step">
+            <span class="n">6</span>
+            <div>
+              <h3>아형과 지역별 예측 실패율을 표로 정리한다</h3>
+              <p>그 표의 그림은 표가 생긴 뒤에만 만든다. 지금 그 표는 없다.</p>
+            </div>
+          </li>
+          <li class="pipe-step">
+            <span class="n">7</span>
+            <div>
+              <h3>축퇴 프라이머를 제안으로 적는다</h3>
+              <p>계산 제안으로만 표시한다. 실험으로 확인된 프라이머로 표시하지 않는다.</p>
+            </div>
+          </li>
+        </ol>
+        <figcaption class="fig-cap">
+          이 그림의 출처는 이 저장소의 계획이다. 출판된 측정값이 아니다.
+          실패 사례의 출처는
+          <a href="https://doi.org/10.1038/s41467-020-20442-3">Kinloch 등 2021</a>,
+          <a href="https://journals.asm.org/doi/10.1128/jvi.01986-20">Gaebler 등 2021</a>,
+          <a href="https://www.nature.com/articles/s41467-024-48985-9">Lee 등 2024</a>,
+          <a href="https://pubmed.ncbi.nlm.nih.gov/41305478/">Arikatla 등 2025</a>.
+          작업 문서: <a href="README.md">README.md</a>.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="card" id="data">
+      <h2>자료</h2>
+      <p>완전히 공개된 자료에서 시작한다. 아직 받지 않았다.</p>
+      <ul>
+        <li><a href="https://www.hiv.lanl.gov/">Los Alamos HIV Sequence Database</a></li>
+        <li>Scheck 등(2026)이 보고한 GenBank 범위: MN090187–MN090943, MT189273–MT191008, MT191115–MT191120, MW059111–MW059266, MW059441–MW059533, MW059602–MW059688, MW060242–MW063069</li>
+        <li>Lu 등(2018)이 보고한 범위: MK114635–MK116224</li>
+      </ul>
+      <h3>받지 않는 자료</h3>
+      <ul>
+        <li>ACTG A5345 개인 수준 자료. SDAC에 요청하고 ACTG 승인이 필요하다.</li>
+        <li>Einkauf 등(2022)의 프로바이러스 서열. 공개되어 있지 않고 코드화된 조직 협약이 필요하다.</li>
+      </ul>
+      <p>소속이 없으면 기관 서명을 받기 어려울 수 있다. 그래서 그 두 자료는 시작 조건이 아니다.</p>
+    </section>
+
+    <section class="card" id="limits">
+      <h2>한계</h2>
+      <ul>
+        <li>예측 실패율은, 나오게 되면, 서열 불일치의 계산이다. 실험에서 그 서열이 빠지는지는 습식 실험으로만 알 수 있다.</li>
+        <li>혈액에서 온 공개 서열이 조직 저장소를 대표하지 않는다. 림프구의 1–2%만 순환하고, 98% 넘는 림프구는 조직에 있다.</li>
+        <li>실험실마다 ‘온전한’의 정의가 다르다. 이 프로젝트가 그 정의를 하나로 합친 것은 아니다.</li>
+        <li>재출현 시간을 예측하는 식은 만들지 않는다. 그 상관의 이론적 상한은 <a href="../rebound-ceiling/index.html">프로젝트 2</a>이다.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <nav aria-label="바닥 링크">
+      <a href="../../index.html">연구 질문</a>
+      <a href="../rebound-ceiling/index.html">프로젝트 2</a>
+      <a href="../../background/survey.html">배경 조사</a>
+      <a href="https://github.com/chrisjo-dev/Hiv-research">GitHub</a>
+    </nav>
+    <p>© 2026 조원상 (Wonsang Jo) · 독립 연구자 · 소속 없음</p>
+  </footer>
+</body>
+</html>

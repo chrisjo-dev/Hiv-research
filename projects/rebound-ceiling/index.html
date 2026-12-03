@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>프로젝트 2. 재출현 예측의 상한 (계획)</title>
+  <meta name="description" content="측정된 저장소 크기와 재출현 시간 사이 상관이 어디까지 갈 수 있는지 묻는 시뮬레이션 계획. 조원상. 소속 없음. 결과는 없다.">
+  <meta name="author" content="조원상 (Wonsang Jo)">
+  <meta name="theme-color" content="#7f1d1d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%237f1d1d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <a class="skip" href="#content">본문으로 이동</a>
+  <header>
+    <div class="wrap">
+      <p class="kicker">프로젝트 2 · 병렬 · 계획</p>
+      <h1>재출현 예측의 상한</h1>
+      <p class="deck">
+        재활성화의 개인차와 측정의 잡음을 넣으면,
+        저장소 크기와 재출현 시간의 상관이 어디까지 올라가는지 물을 계획이다.
+        시뮬레이션을 실행하지 않았고, 결과가 없다.
+      </p>
+      <p class="byline">
+        조원상 (Wonsang Jo) · 독립 연구자 · 대한민국 · 소속 기관 없음 · 습식 실험실 없음<br>
+        <a href="../../index.html">연구 질문</a>
+        ·
+        <a href="README.md">작업 문서</a>
+      </p>
+      <ul class="pills">
+        <li>계획</li>
+        <li>시작하지 않음</li>
+        <li>결과 없음</li>
+        <li>외부 자료 불필요</li>
+        <li>예상 4–8주 · 일정 아님</li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="content">
+    <nav class="toc" aria-label="목차">
+      <ol>
+        <li><a href="../../index.html">연구 질문</a></li>
+        <li><a href="../../index.html#fig-corr">재출현 상관 그림</a></li>
+        <li><a href="#why">왜 이 질문인가</a></li>
+        <li><a href="#pipe">계획된 절차</a></li>
+        <li><a href="#inputs">문헌에서 가져오는 범위</a></li>
+        <li><a href="#limits">한계</a></li>
+      </ol>
+    </nav>
+
+    <section class="card" id="why">
+      <h2>질문</h2>
+      <p class="question">관측된 r ≈ −0.37은 측정의 한계인가, 재활성화 생물학의 한계인가.</p>
+      <p>
+        A5345 만성 치료군에서 IPDA 온전한 DNA와 재출현 시간의 Spearman r = −0.37 (본문 P = 0.04, IPDA 값이 있는 30명)가 보고되었다.
+        더 큰 통합 분석에서는 온전한 HIV DNA와 재출현 지연의 유의한 연관이 없었다.
+        이 r 근처가 측정의 천장인지, 생물학의 천장인지는 시뮬레이션이 물을 질문이다.
+        답은 아직 없다.
+      </p>
+      <p>
+        출판된 상관은
+        <a href="../../index.html#fig-corr">연구 질문 페이지의 그림 2</a>에 있다.
+        이 페이지는 그 그림을 다시 맞추지 않는다.
+      </p>
+    </section>
+
+    <section class="card" id="pipe">
+      <h2>계획된 절차</h2>
+      <figure class="fig" id="fig-pipe-2">
+        <p class="fig-kicker">이 페이지의 그림 · 프로젝트 2 · 도식</p>
+        <p class="fig-title">아직 실행하지 않은 시뮬레이션</p>
+        <p class="fig-note">
+          상자의 순서는 넣을 항이다. 출력 상관, 분포의 이름, 기본 실패율은 없다.
+          점이나 곡선을 그리지 않은 이유가 그것이다.
+        </p>
+        <ol class="pipe">
+          <li class="pipe-step">
+            <span class="n">1</span>
+            <div>
+              <h3>사람마다 다른 재활성화 속도와 재출현 후 증식을 둔다</h3>
+              <p>분포의 이름과 폭은 이 문장을 코드로 쓰기 전에 문서에 고정한다. 지금은 정하지 않았다.</p>
+            </div>
+          </li>
+          <li class="pipe-step">
+            <span class="n">2</span>
+            <div>
+              <h3>저장소 크기의 관측에 푸아송 계수 잡음을 더한다</h3>
+              <p>계수 잡음이지, 임상 시험의 재분석이 아니다. A5345 개인 수준 자료는 쓰지 않는다.</p>
+            </div>
+          </li>
+          <li class="pipe-step">
+            <span class="n">3</span>
+            <div>
+              <h3>일부 관측을 측정 실패로 빼거나 잘못 읽게 한다</h3>
+              <p>실패율은 공개된 비율 안에서 고른다. 13/46, 7/39, 민감도 18–53%가 후보다. 어느 값을 기본으로 쓸지는 아직 고정하지 않았다.</p>
+            </div>
+          </li>
+          <li class="pipe-step">
+            <span class="n">4</span>
+            <div>
+              <h3>관측된 크기와 재출현 시간의 상관이 어디까지 가는지 본다</h3>
+              <p>이 상관이 결과이다. 아직 없다. 그림 2의 r = −0.37을 이 단계의 출력처럼 읽지 않는다.</p>
+            </div>
+          </li>
+          <li class="pipe-step">
+            <span class="n">5</span>
+            <div>
+              <h3>잡음을 0으로 둔 경우와 공개된 실패율을 둔 경우를 나란히 적는다</h3>
+              <p>그래야 r ≈ −0.37이 측정 쪽에 있는지, 생물학 쪽에 있는지를 결과가 말할 수 있다. 그 비교는 아직 없다.</p>
+            </div>
+          </li>
+        </ol>
+        <figcaption class="fig-cap">
+          이 그림의 출처는 이 저장소의 계획이다. 시뮬레이션 출력이 아니다.
+          비교의 기준값 r = −0.37은
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10967395/">Li 등, <cite>JCI Insight</cite> 2024</a>.
+          실패율 후보는
+          <a href="../ipda-q4-mismatch/index.html">프로젝트 1</a>이 인용한 Kinloch 등 2021, Gaebler 등 2021, Arikatla 등 2025.
+          작업 문서: <a href="README.md">README.md</a>.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="card" id="inputs">
+      <h2>문헌에서 가져오는 범위</h2>
+      <p>아래는 출판된 추정이다. 이 프로젝트가 다시 맞춘 값이 아니고, 시뮬레이션의 출력이 아니다.</p>
+      <ul>
+        <li><a href="https://www.pnas.org/doi/10.1073/pnas.1406663111">Hill 등, <cite>PNAS</cite> 2014</a>. 대부분의 사람이 1년 동안 재출현 없이 지내려면 저장소를 약 2000배 줄여야 한다는 추정.</li>
+        <li><a href="https://journals.plos.org/plospathogens/article?id=10.1371%2Fjournal.ppat.1005000">Pinkevych 등, <cite>PLoS Pathogens</cite> 2015</a>. 재활성화가 약 6일(5.1–7.6일)에 한 번이라는 추정. 약 1년을 기대하려면 50–70배 감소가 필요하다는 추정.</li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/31650954/">Pinkevych 등, <cite>eLife</cite> 2019</a>. SIV에서 PBMC DNA가 약 100배 높은 것과 재활성화 빈도가 약 2배인 것이 연관되었다.</li>
+      </ul>
+      <p>
+        Hill의 약 2000배와 Pinkevych의 50–70배는 서로 다른 추정이다.
+        어느 쪽을 채택했는지는 아직 없고, 질문도 그 배수를 다시 추정하는 것이 아니다.
+      </p>
+    </section>
+
+    <section class="card" id="limits">
+      <h2>한계</h2>
+      <ul>
+        <li>이 시뮬레이션은 임상 시험의 재분석이 아니다. A5345 개인 수준 자료를 쓰지 않는다.</li>
+        <li>상한은 넣은 가정의 상한이다. 분포를 정하기 전에 숫자를 적지 않는다.</li>
+        <li>혈액 밖 저장소, 면역 반응, 약물의 잔류는 기본 항에 들어 있지 않다. 그것들을 빼는 일이 곧 그것들이 작다는 뜻은 아니다.</li>
+        <li>측정이 서열에서 빠지는 비율 자체는 <a href="../ipda-q4-mismatch/index.html">프로젝트 1</a>의 질문이다. 그 결과도 아직 없다.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <nav aria-label="바닥 링크">
+      <a href="../../index.html">연구 질문</a>
+      <a href="../ipda-q4-mismatch/index.html">프로젝트 1</a>
+      <a href="../../background/survey.html">배경 조사</a>
+      <a href="https://github.com/chrisjo-dev/Hiv-research">GitHub</a>
+    </nav>
+    <p>© 2026 조원상 (Wonsang Jo) · 독립 연구자 · 소속 없음</p>
+  </footer>
+</body>
+</html>
