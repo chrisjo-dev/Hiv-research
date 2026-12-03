@@ -1,0 +1,11 @@
+# 받은 원본 서열과 로컬 환경은 커밋하지 않는다.
+# 작은 파생 표를 나중에 넣으려면 이 규칙을 그때 고친다.
+projects/ipda-q4-mismatch/data/*
+!projects/ipda-q4-mismatch/data/README.md
+projects/rebound-ceiling/data/*
+!projects/rebound-ceiling/data/README.md
+
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
