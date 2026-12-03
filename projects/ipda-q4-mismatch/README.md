@@ -1,62 +1,62 @@
-# 프로젝트 1. IPDA / Q4 프라이머·프로브 불일치
+# Project 1. IPDA / Q4 primer and probe mismatch
 
-주 프로젝트이다. 상태: 계획. 코드를 쓰지 않았고, 서열을 받지 않았고, 결과가 없다. 예상 작업량은 6–10주이다. 그 주 수는 일정이 아니다.
+The main project. Status: plan. No code has been written, no sequences have been downloaded, and there are no results. The rough effort is 6–10 weeks. That week count is not a schedule. Public page: [index.html](index.html). The procedure figure on that page is a schematic of the plan, not a predicted failure rate.
 
-## 질문
+## Question
 
-IPDA와 Q4의 프라이머·프로브가 서열 불일치 때문에 결합에 실패하는 비율은, HIV-1 아형과 지역에 따라 얼마나 다른가. 공개된 실패 사례에 맞춘 결합 실패 모형으로 그 비율을 예측할 수 있는가. 그 예측은 축퇴 프라이머(degenerate primer) 제안을 어디까지 뒷받침하는가.
+How much does the rate at which IPDA and Q4 primers and probes fail to bind, because of sequence mismatch, differ by HIV-1 subtype and region? Can a binding-failure model fit to published failure cases predict that rate? How far does that prediction support a degenerate-primer proposal?
 
-실험으로 새 프라이머를 확인하는 일은 이 프로젝트에 없다. 그 확인은 습식 실험이 필요하고, 이 저장소에는 습식 실험 공동연구자가 없다.
+Confirming a new primer in an experiment is not part of this project. That confirmation needs a wet lab, and this repository has no wet-lab collaborator.
 
-## 왜 이 질문인가
+## Why this question
 
-온전한 프로바이러스 수와 재출현 시간의 연관이 약한 이유 중 하나는, 측정이 서열 다형성에서 빠지기 때문이다. 아래 숫자는 출판된 결과이다. 이 폴더가 다시 계산한 값이 아니다.
+One reason the association between intact provirus count and time to rebound is weak is that the measurement drops out on sequence polymorphism. The numbers below are published results. They were not recalculated in this folder.
 
-- 북미 아형 B 코호트에서 IPDA가 13/46 (28%) 실패했다. 13건 모두에서 프로브 불일치 또는 프라이머 3′ 말단 불일치가 확인되었다. 재료가 있어 시험한 11건 모두에서 복제 가능한 바이러스가 회수되었다. 실패를 빼면 IPDA와 QVOA의 상관이 ρ = 0.03 (p = 0.83)에서 ρ = 0.35 (p = 0.07)로 바뀌었다. Kinloch 등, *Nature Communications* 2021. <https://doi.org/10.1038/s41467-020-20442-3>
-- 다른 39명에서는 IPDA 프라이머·프로브 실패가 7/39 (18%)였다. Gaebler 등, *Journal of Virology* 2021. <https://journals.asm.org/doi/10.1128/jvi.01986-20>
-- 아형 A1/D에는 축퇴 염기를 넣은 IPDA-A1D가 필요했다. Lee 등, *Nature Communications* 2024. <https://www.nature.com/articles/s41467-024-48985-9>
-- 현재의 불일치 기준이 실험적 실패를 예측한 민감도는 18–53%였다. Arikatla 등, *Viruses* 2025. <https://pubmed.ncbi.nlm.nih.gov/41305478/>
-- 표적 4개와 차세대 염기서열을 쓰는 Q4PCR / Q4ddPCR는 변이에 덜 민감하다. Q4ddPCR는 99개 시료 중 93개(94%)를 정량했다. Gaebler 등, *Journal of Experimental Medicine* 2019, <https://pubmed.ncbi.nlm.nih.gov/31350309/>. Scheck 등, *Nature Communications* 2026, <https://www.nature.com/articles/s41467-026-69413-0>
+- In a North American subtype B cohort, IPDA failed in 13/46 (28%). A probe mismatch or a mismatch at the primer 3′ end was confirmed in all 13. Where material was available, replication-competent virus was recovered in all 11 cases tested. Excluding the failures moved the IPDA–QVOA correlation from ρ = 0.03 (p = 0.83) to ρ = 0.35 (p = 0.07). Kinloch et al., *Nature Communications* 2021. <https://doi.org/10.1038/s41467-020-20442-3>
+- In another 39 people, IPDA primer and probe failure was 7/39 (18%). Gaebler et al., *Journal of Virology* 2021. <https://journals.asm.org/doi/10.1128/jvi.01986-20>
+- Subtypes A1/D required an IPDA-A1D with degenerate bases. Lee et al., *Nature Communications* 2024. <https://www.nature.com/articles/s41467-024-48985-9>
+- Current mismatch rules called experimental success with sensitivity 18–53%. The three definitions were 53%, 47%, and 18%, and specificity was 67%, 67%, and 100%. This is not sensitivity for calling failure. Arikatla et al., *Viruses* 2025. <https://pubmed.ncbi.nlm.nih.gov/41305478/>
+- Q4PCR / Q4ddPCR, which uses four targets and next-generation sequencing, is less sensitive to variation. Q4ddPCR quantified 93 of 99 samples (94%). Gaebler et al., *Journal of Experimental Medicine* 2019, <https://pubmed.ncbi.nlm.nih.gov/31350309/>. Scheck et al., *Nature Communications* 2026, <https://www.nature.com/articles/s41467-026-69413-0>
 
-3′ 말단 불일치는 Kinloch 등의 실패에서 반복되므로, 모형은 불일치의 개수와 함께 위치, 특히 3′ 말단에 가중치를 둔다. 가중치의 숫자는 아직 정하지 않았다.
+A 3′-end mismatch recurs in the Kinloch et al. failures, so the model weights position, especially the 3′ end, together with the mismatch count. The numerical weights are not chosen yet.
 
-## 계획된 방법
+## Planned method
 
-아직 실행하지 않았다.
+Not run yet.
 
-1. IPDA와 Q4의 프라이머·프로브 서열을 인용 논문에서 옮긴다. 이 README에 서열을 미리 적지 않는다. 옮기는 순간 출처 문장과 함께 기록한다.
-2. 아래 「자료」의 공개 서열을 받는다. 원본 파일은 커밋하지 않는다. 접근 날짜와 검색 조건을 [data/README.md](data/README.md)에 적는다.
-3. 각 서열의 결합 자리에서 불일치 개수와 위치를 센다. 3′ 말단을 따로 표시한다.
-4. 위치와 개수에 가중치를 두는 결합 실패 모형을 만든다. 맞추는 데 쓸 공개 실패 사례와 확인에 쓸 사례를, 모형을 보기 전에 문서로 고정한다. 지금은 그 분할을 정하지 않았다.
-5. 확인에 쓰는 사례는 위의 Kinloch, Gaebler 2021, Lee, Arikatla 보고이다. 이 목록 밖의 실패율을 검증 정답처럼 만들지 않는다.
-6. 아형과 지역별 예측 실패율을 표로 정리한다. 그림은 그 표가 생긴 뒤에만 만든다.
-7. 축퇴 프라이머 서열을 제안으로 적는다. 제안은 계산 결과로 표시하고, 실험으로 확인된 프라이머로 표시하지 않는다.
+1. Copy the IPDA and Q4 primer and probe sequences from the cited papers. Do not write the sequences in this README in advance. Record them, with the source sentence, at the moment they are copied.
+2. Download the public sequences under Data below. Do not commit the original files. Write the access date and the search terms in [data/README.md](data/README.md).
+3. At each sequence’s binding site, count the mismatches and record their positions. Mark the 3′ end separately.
+4. Build a binding-failure model weighted by position and count. Fix in writing, before looking at the model, which published failure cases are used to fit and which are used to check. That split is not chosen now.
+5. The cases used to check are the Kinloch, Gaebler 2021, Lee, and Arikatla reports above. Failure rates outside this list are not treated as a validation answer key.
+6. Tabulate predicted failure by subtype and region. A figure is made only after that table exists.
+7. Write degenerate primer sequences as a proposal. Mark the proposal as a computational result, not as a primer confirmed in an experiment.
 
-코드 파일은 아직 없다. `requirements.txt`의 패키지는 주석이며, 설치하거나 실행하지 않았다.
+There is no code file yet. The packages in `requirements.txt` are comments, and they have not been installed or run.
 
-## 자료
+## Data
 
-완전히 공개된 자료에서 시작한다.
+The work starts from fully public material.
 
 - [Los Alamos HIV Sequence Database](https://www.hiv.lanl.gov/)
-- Scheck 등(2026)이 보고한 GenBank 거의 전장 프로바이러스 서열. 접근 번호 범위: MN090187–MN090943, MT189273–MT191008, MT191115–MT191120, MW059111–MW059266, MW059441–MW059533, MW059602–MW059688, MW060242–MW063069
-- Lu 등(2018)이 보고한 범위: MK114635–MK116224. <https://pmc.ncbi.nlm.nih.gov/articles/PMC6275529/>
+- Near-full-length proviral sequences in GenBank reported by Scheck et al. (2026). Accession ranges: MN090187–MN090943, MT189273–MT191008, MT191115–MT191120, MW059111–MW059266, MW059441–MW059533, MW059602–MW059688, MW060242–MW063069
+- Range reported by Lu et al. (2018): MK114635–MK116224. <https://pmc.ncbi.nlm.nih.gov/articles/PMC6275529/>
 
-받지 않는 자료:
+Material not being requested:
 
-- ACTG A5345 개인 수준 자료. SDAC에 요청하고 ACTG 승인이 필요하다.
-- Einkauf 2022 프로바이러스 서열. 공개되어 있지 않고 데이터 사용 계약이 필요하다.
+- Individual-level ACTG A5345 data. A request to SDAC and ACTG approval are required.
+- Proviral sequences from Einkauf et al. (2022). They are not public and require a coded tissue agreement. Integration-site tables are in the paper’s supplement.
 
-소속이 없으면 기관 서명을 받기 어려울 수 있다. 그래서 그 두 자료는 시작 조건이 아니다.
+An institutional signature can be hard to obtain without an affiliation. Those two data sets are therefore not a condition for starting.
 
-같이 적어 두는 공개 자원이다. 이 프로젝트의 입력으로 이미 골랐다는 뜻은 아니다.
+Public resources noted alongside. Listing them does not mean they have already been chosen as inputs to this project.
 
 - [Retrovirus Integration Database](https://rid.cancer.gov/)
 - GEO: [GSE144334](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE144334), [GSE168337](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168337), [GSE187515](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE187515), [GSE268010](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE268010), [GSE290636](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE290636)
 
-## 한계
+## Limits
 
-- 예측 실패율은 서열 불일치의 계산이다. 실험에서 그 서열이 빠지는지는 습식 실험으로만 알 수 있다.
-- 혈액에서 온 공개 서열이 조직 저장소를 대표하지 않는다. 림프구의 1–2%만 순환하고, 98% 넘는 림프구는 조직에 있다 (Massanella와 Richman, *JCI* 2016, <https://pmc.ncbi.nlm.nih.gov/articles/PMC4731179/>).
-- 실험실마다 ‘온전한’의 정의가 다르다 (White 등, *PLoS Pathogens* 2022, <https://pubmed.ncbi.nlm.nih.gov/36074794/>).
-- 이 분석이 재출현 시간을 예측하는 식을 만들지는 않는다. 그 질문의 이론적 상한은 [프로젝트 2](../rebound-ceiling/README.md)이다.
+- A predicted failure rate, if one is produced, is a calculation on sequence mismatch. Whether that sequence is missed in an experiment can be known only from a wet-lab test. That prediction does not exist yet.
+- Public sequences from blood do not represent the tissue reservoir. Only 1–2% of lymphocytes circulate, and more than 98% are in tissue (Massanella and Richman, *JCI* 2016, <https://pmc.ncbi.nlm.nih.gov/articles/PMC4731179/>).
+- Laboratories define intact differently (White et al., *PLoS Pathogens* 2022, <https://pubmed.ncbi.nlm.nih.gov/36074794/>).
+- This analysis does not build an equation for time to rebound. The theoretical ceiling on that question is [project 2](../rebound-ceiling/README.md).

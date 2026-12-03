@@ -1,6 +1,6 @@
-# 프로젝트 2의 계획된 파이썬 의존성.
-# 아직 설치하지 않았고, 이 파일로 실행한 시뮬레이션은 없다.
-# 코드를 쓰기 시작할 때 버전을 고정한다. 지금은 패키지를 주석으로만 적는다.
+# Planned Python dependencies for project 2.
+# Nothing has been installed, and no simulation has been run from this file.
+# Versions are pinned when code is first written. For now the packages are comments only.
 #
 # numpy
 # scipy

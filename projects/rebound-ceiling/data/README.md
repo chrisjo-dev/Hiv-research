@@ -1,5 +1,5 @@
-# 데이터
+# Data
 
-이 프로젝트는 외부 데이터 파일이 필요 없다. 입력은 이미 출판된 추정의 범위와, 프로젝트 1이 인용하는 측정 실패율이다. 그 숫자는 코드에 적기 전에 프로젝트 README에 고정한다. 지금은 고정하지 않았다.
+This project does not need an external data file. The inputs are ranges from estimates that are already published, and the measurement-failure rates cited by project 1. Those numbers are fixed in the project README before they are written into code. They are not fixed now.
 
-이 폴더에는 파일이 없다. 시뮬레이션 출력도 생기기 전에는 커밋하지 않는다. 출력은 아직 없다.
+This folder has no files. Simulation output is not committed before it exists. There is no output yet.

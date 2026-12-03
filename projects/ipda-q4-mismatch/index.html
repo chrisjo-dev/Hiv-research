@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project 1. IPDA / Q4 mismatch (plan)</title>
+  <meta name="description" content="A computational plan to look at IPDA and Q4 primer and probe mismatches by subtype and region. Wonsang Jo (Chris Jo). No affiliation. No results.">
+  <meta name="author" content="Wonsang Jo (Chris Jo)">
+  <meta name="theme-color" content="#7f1d1d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%237f1d1d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <p class="kicker">Project 1 · Main project · Plan</p>
+      <h1>IPDA / Q4 mismatch</h1>
+      <p class="deck">
+        A plan to count where primers and probes miss public sequences,
+        and to ask how well that mismatch calls assay failure.
+        No sequences have been downloaded, no code has been written, and there are no results.
+      </p>
+      <p class="byline">
+        Wonsang Jo (Chris Jo) · Independent researcher · South Korea · No institutional affiliation · No wet lab<br>
+        <a href="../../index.html">Research question</a>
+        ·
+        <a href="README.md">Working note</a>
+      </p>
+      <ul class="pills">
+        <li>Plan</li>
+        <li>Not started</li>
+        <li>No results</li>
+        <li>Computation only</li>
+        <li>About 6–10 weeks · not a schedule</li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="content">
+    <nav class="toc" aria-label="Contents">
+      <ol>
+        <li><a href="../../index.html">Research question</a></li>
+        <li><a href="../../index.html#fig-dropout">Failure-rate figure</a></li>
+        <li><a href="#why">Why this question</a></li>
+        <li><a href="#pipe">Planned procedure</a></li>
+        <li><a href="#data">Data</a></li>
+        <li><a href="#limits">Limits</a></li>
+      </ol>
+    </nav>
+
+    <section class="card" id="why">
+      <h2>Question</h2>
+      <p class="question">How often do IPDA and Q4 primers and probes miss the sequence, by subtype and region?</p>
+      <p>
+        A further question is whether a binding-failure model fit to published failure cases can predict that rate.
+        The question after that is how far the prediction would support a degenerate-primer proposal.
+        None of the three has an answer.
+      </p>
+      <p>
+        Confirming a new primer in an experiment is not part of this project.
+        That confirmation needs a wet lab, and this repository has no wet-lab collaborator.
+      </p>
+      <p>
+        The published failure rates are in
+        <a href="../../index.html#fig-dropout">Figure 4 on the research-question page</a>.
+        13/46 (28%) in a North American subtype B cohort, and 7/39 (18%) in another cohort.
+        Current mismatch rules called experimental success with sensitivity 18–53%.
+        That sensitivity is not the share of failures they called.
+      </p>
+    </section>
+
+    <section class="card" id="pipe">
+      <h2>Planned procedure</h2>
+      <figure class="fig" id="fig-pipe-1">
+        <p class="fig-kicker">Figure on this page · Project 1 · Schematic</p>
+        <p class="fig-title">A pipeline that has not been run</p>
+        <p class="fig-note">
+          Only the order of steps is drawn. There is no predicted failure rate, no fitted weight, and no degenerate sequence.
+          The numbers in Figure 4 are values from the cited papers, not output from this pipeline.
+        </p>
+        <ol class="pipe">
+          <li class="pipe-step">
+            <span class="n">1</span>
+            <div>
+              <h3>Copy primer and probe sequences from the papers</h3>
+              <p>The sequences are not written on this page in advance. They are recorded, with the source sentence, at the moment they are copied.</p>
+            </div>
+          </li>
+          <li class="pipe-step">
+            <span class="n">2</span>
+            <div>
+              <h3>Download public sequences</h3>
+              <p>Original files are not committed. The access date and the search terms are written in the data note at that time.</p>
+            </div>
+          </li>
+          <li class="pipe-step">
+            <span class="n">3</span>
+            <div>
+              <h3>Count mismatch number and position at the binding site</h3>
+              <p>The 3′ end is marked separately. This step is a count, not a failure prediction.</p>
+            </div>
+          </li>
+          <li class="pipe-step">
+            <span class="n">4</span>
+            <div>
+              <h3>Build a binding-failure model weighted by position and count</h3>
+              <p>The split between cases used to fit and cases used to check is fixed in writing before the model is looked at. It is not fixed now. There is no weight yet.</p>
+            </div>
+          </li>
+          <li class="pipe-step">
+            <span class="n">5</span>
+            <div>
+              <h3>Check against published failure cases</h3>
+              <p>Kinloch et al. 2021, Gaebler et al. 2021, Lee et al. 2024, Arikatla et al. 2025. Failure rates outside this list are not treated as a validation answer key.</p>
+            </div>
+          </li>
+          <li class="pipe-step">
+            <span class="n">6</span>
+            <div>
+              <h3>Tabulate predicted failure by subtype and region</h3>
+              <p>A figure of that table is made only after the table exists. The table does not exist now.</p>
+            </div>
+          </li>
+          <li class="pipe-step">
+            <span class="n">7</span>
+            <div>
+              <h3>Write degenerate primers as a proposal</h3>
+              <p>Marked only as a computational proposal. Not marked as a primer confirmed in an experiment.</p>
+            </div>
+          </li>
+        </ol>
+        <figcaption class="fig-cap">
+          The source of this figure is the plan in this repository. It is not a published measurement.
+          Sources for the failure cases:
+          <a href="https://doi.org/10.1038/s41467-020-20442-3">Kinloch et al. 2021</a>,
+          <a href="https://journals.asm.org/doi/10.1128/jvi.01986-20">Gaebler et al. 2021</a>,
+          <a href="https://www.nature.com/articles/s41467-024-48985-9">Lee et al. 2024</a>,
+          <a href="https://pubmed.ncbi.nlm.nih.gov/41305478/">Arikatla et al. 2025</a>.
+          Working note: <a href="README.md">README.md</a>.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="card" id="data">
+      <h2>Data</h2>
+      <p>The work starts from fully public material. Nothing has been downloaded yet.</p>
+      <ul>
+        <li><a href="https://www.hiv.lanl.gov/">Los Alamos HIV Sequence Database</a></li>
+        <li>GenBank ranges reported by Scheck et al. (2026): MN090187–MN090943, MT189273–MT191008, MT191115–MT191120, MW059111–MW059266, MW059441–MW059533, MW059602–MW059688, MW060242–MW063069</li>
+        <li>Range reported by Lu et al. (2018): MK114635–MK116224</li>
+      </ul>
+      <h3>Material not being requested</h3>
+      <ul>
+        <li>Individual-level ACTG A5345 data. A request to SDAC and ACTG approval are required.</li>
+        <li>Proviral sequences from Einkauf et al. (2022). They are not public and require a coded tissue agreement.</li>
+      </ul>
+      <p>An institutional signature can be hard to obtain without an affiliation. Those two data sets are therefore not a condition for starting.</p>
+    </section>
+
+    <section class="card" id="limits">
+      <h2>Limits</h2>
+      <ul>
+        <li>A predicted failure rate, if one is produced, is a calculation on sequence mismatch. Whether that sequence is missed in an experiment can be known only from a wet-lab test.</li>
+        <li>Public sequences from blood do not represent the tissue reservoir. Only 1–2% of lymphocytes circulate, and more than 98% are in tissue.</li>
+        <li>Laboratories define intact differently. This project has not collapsed those definitions into one.</li>
+        <li>This analysis does not build an equation for time to rebound. The theoretical ceiling on that correlation is <a href="../rebound-ceiling/index.html">project 2</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <nav aria-label="Footer">
+      <a href="../../index.html">Research question</a>
+      <a href="../rebound-ceiling/index.html">Project 2</a>
+      <a href="../../background/survey.html">Background survey</a>
+      <a href="https://github.com/chrisjo-dev/Hiv-research">GitHub</a>
+    </nav>
+    <p>© 2026 Wonsang Jo (Chris Jo) · Independent researcher · No affiliation</p>
+  </footer>
+</body>
+</html>

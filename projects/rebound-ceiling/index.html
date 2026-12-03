@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project 2. Ceiling on rebound prediction (plan)</title>
+  <meta name="description" content="A simulation plan that asks how high the correlation between measured reservoir size and time to rebound can go. Wonsang Jo (Chris Jo). No affiliation. No results.">
+  <meta name="author" content="Wonsang Jo (Chris Jo)">
+  <meta name="theme-color" content="#7f1d1d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%237f1d1d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <p class="kicker">Project 2 · Parallel · Plan</p>
+      <h1>Ceiling on rebound prediction</h1>
+      <p class="deck">
+        A plan to ask how high the correlation between reservoir size and time to rebound can go
+        once person-to-person differences in reactivation and noise in measurement are included.
+        The simulation has not been run, and there are no results.
+      </p>
+      <p class="byline">
+        Wonsang Jo (Chris Jo) · Independent researcher · South Korea · No institutional affiliation · No wet lab<br>
+        <a href="../../index.html">Research question</a>
+        ·
+        <a href="README.md">Working note</a>
+      </p>
+      <ul class="pills">
+        <li>Plan</li>
+        <li>Not started</li>
+        <li>No results</li>
+        <li>No external data file</li>
+        <li>About 4–8 weeks · not a schedule</li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="content">
+    <nav class="toc" aria-label="Contents">
+      <ol>
+        <li><a href="../../index.html">Research question</a></li>
+        <li><a href="../../index.html#fig-corr">Rebound-correlation figure</a></li>
+        <li><a href="#why">Why this question</a></li>
+        <li><a href="#pipe">Planned procedure</a></li>
+        <li><a href="#inputs">Ranges taken from the literature</a></li>
+        <li><a href="#limits">Limits</a></li>
+      </ol>
+    </nav>
+
+    <section class="card" id="why">
+      <h2>Question</h2>
+      <p class="question">Is the observed r ≈ −0.37 a limit of measurement, or a limit of reactivation biology?</p>
+      <p>
+        In the A5345 chronic-treatment group, Spearman r = −0.37 was reported between IPDA intact DNA and time to rebound (P = 0.04 in the text; 30 people with an IPDA value).
+        In a larger pooled analysis, intact HIV DNA had no significant association with delayed rebound.
+        Whether a value near this r is a ceiling of measurement or a ceiling of the biology is the question the simulation would ask.
+        There is no answer yet.
+      </p>
+      <p>
+        The published correlations are in
+        <a href="../../index.html#fig-corr">Figure 2 on the research-question page</a>.
+        This page does not refit that figure.
+      </p>
+    </section>
+
+    <section class="card" id="pipe">
+      <h2>Planned procedure</h2>
+      <figure class="fig" id="fig-pipe-2">
+        <p class="fig-kicker">Figure on this page · Project 2 · Schematic</p>
+        <p class="fig-title">A simulation that has not been run</p>
+        <p class="fig-note">
+          The order of the boxes is the list of terms to include. There is no output correlation, no named distribution, and no default failure rate.
+          That is why no point or curve is drawn.
+        </p>
+        <ol class="pipe">
+          <li class="pipe-step">
+            <span class="n">1</span>
+            <div>
+              <h3>Give each person a reactivation rate and post-rebound growth</h3>
+              <p>The name and width of the distribution are fixed in the note before this sentence is turned into code. They are not chosen now.</p>
+            </div>
+          </li>
+          <li class="pipe-step">
+            <span class="n">2</span>
+            <div>
+              <h3>Add Poisson counting noise to the observed reservoir size</h3>
+              <p>Counting noise, not a reanalysis of a clinical trial. Individual-level A5345 data are not used.</p>
+            </div>
+          </li>
+          <li class="pipe-step">
+            <span class="n">3</span>
+            <div>
+              <h3>Drop or misread some observations as measurement failures</h3>
+              <p>The failure rate is chosen from published proportions. Candidates are 13/46, 7/39, and sensitivity 18–53%. Which value is the default is not fixed yet.</p>
+            </div>
+          </li>
+          <li class="pipe-step">
+            <span class="n">4</span>
+            <div>
+              <h3>See how high the correlation between observed size and time to rebound can go</h3>
+              <p>That correlation would be the result. It does not exist yet. The r = −0.37 in Figure 2 is not read as output from this step.</p>
+            </div>
+          </li>
+          <li class="pipe-step">
+            <span class="n">5</span>
+            <div>
+              <h3>Write the zero-noise case beside the case that uses a published failure rate</h3>
+              <p>Only then can a result say whether r ≈ −0.37 sits on the measurement side or the biology side. That comparison does not exist yet.</p>
+            </div>
+          </li>
+        </ol>
+        <figcaption class="fig-cap">
+          The source of this figure is the plan in this repository. It is not simulation output.
+          The reference value r = −0.37 is
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10967395/">Li et al., <cite>JCI Insight</cite> 2024</a>.
+          Candidate failure rates are those cited by
+          <a href="../ipda-q4-mismatch/index.html">project 1</a>: Kinloch et al. 2021, Gaebler et al. 2021, and Arikatla et al. 2025.
+          Working note: <a href="README.md">README.md</a>.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="card" id="inputs">
+      <h2>Ranges taken from the literature</h2>
+      <p>The items below are published estimates. They were not refit by this project, and they are not simulation output.</p>
+      <ul>
+        <li><a href="https://www.pnas.org/doi/10.1073/pnas.1406663111">Hill et al., <cite>PNAS</cite> 2014</a>. An estimate that the reservoir would need to be reduced about 2,000-fold for most people to go a year without rebound.</li>
+        <li><a href="https://journals.plos.org/plospathogens/article?id=10.1371%2Fjournal.ppat.1005000">Pinkevych et al., <cite>PLoS Pathogens</cite> 2015</a>. An estimate that reactivation occurs about once every 6 days (5.1–7.6 days). An estimate that a 50–70-fold reduction would be needed to expect about a year.</li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/31650954/">Pinkevych et al., <cite>eLife</cite> 2019</a>. In SIV, about 100-fold higher PBMC DNA was associated with about a 2-fold reactivation frequency.</li>
+      </ul>
+      <p>
+        Hill’s roughly 2,000-fold and Pinkevych’s 50–70-fold are different estimates.
+        This project has not adopted either, and the question is not to estimate those folds again.
+      </p>
+    </section>
+
+    <section class="card" id="limits">
+      <h2>Limits</h2>
+      <ul>
+        <li>This simulation is not a reanalysis of a clinical trial. Individual-level A5345 data are not used.</li>
+        <li>The ceiling is the ceiling of the assumptions that were put in. No number is written before the distribution is chosen.</li>
+        <li>Reservoirs outside the blood, immune responses, and residual drug are not in the default terms. Leaving them out does not mean they are small.</li>
+        <li>The rate at which measurement misses a sequence is the question of <a href="../ipda-q4-mismatch/index.html">project 1</a>. That result does not exist yet either.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <nav aria-label="Footer">
+      <a href="../../index.html">Research question</a>
+      <a href="../ipda-q4-mismatch/index.html">Project 1</a>
+      <a href="../../background/survey.html">Background survey</a>
+      <a href="https://github.com/chrisjo-dev/Hiv-research">GitHub</a>
+    </nav>
+    <p>© 2026 Wonsang Jo (Chris Jo) · Independent researcher · No affiliation</p>
+  </footer>
+</body>
+</html>

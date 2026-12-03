@@ -1,39 +1,39 @@
-# 프로젝트 2. 재출현 시간 예측의 상한
+# Project 2. Ceiling on predicting time to rebound
 
-병렬 프로젝트이다. 외부 데이터 파일이 필요 없다. 상태: 계획. 시뮬레이션을 실행하지 않았고, 결과가 없다. 예상 작업량은 4–8주이다. 그 주 수는 일정이 아니다.
+A parallel project. No external data file is required. Status: plan. The simulation has not been run, and there are no results. The rough effort is 4–8 weeks. That week count is not a schedule. Public page: [index.html](index.html). The procedure figure on that page is a schematic of the plan, not simulation output.
 
-## 질문
+## Question
 
-사람마다 다른 재활성화 속도와 증식, 푸아송 계수 잡음(Poisson counting noise), 측정 실패율을 넣으면, 측정된 저장소 크기와 치료 중단 후 재출현 시간 사이에 도달할 수 있는 상관은 어디까지인가.
+Once person-to-person differences in reactivation rate and growth, Poisson counting noise, and a measurement-failure rate are included, how high can the correlation between measured reservoir size and time to rebound after treatment stops go?
 
-A5345 만성 치료군에서 IPDA 온전한 프로바이러스 DNA와 재출현 시간의 Spearman r = −0.37 (P = 0.04)가 보고되었다 (Li 등, *JCI Insight* 2024, <https://pmc.ncbi.nlm.nih.gov/articles/PMC10967395/>). 이 r 근처가 측정의 한계인지, 재활성화 생물학의 한계인지는 시뮬레이션이 물을 질문이다. 답은 아직 없다.
+In the A5345 chronic-treatment group, Spearman r = −0.37 was reported between IPDA intact proviral DNA and time to rebound (P = 0.04 in the text; 30 people with an IPDA value) (Li et al., *JCI Insight* 2024, <https://pmc.ncbi.nlm.nih.gov/articles/PMC10967395/>). Whether a value near this r is a limit of measurement or a limit of reactivation biology is the question the simulation would ask. There is no answer yet.
 
-## 문헌에서 가져오는 범위
+## Ranges taken from the literature
 
-아래는 출판된 추정이다. 이 프로젝트가 다시 맞춘 값이 아니고, 시뮬레이션의 출력이 아니다.
+The items below are published estimates. They were not refit by this project, and they are not simulation output.
 
-- Hill 등, *PNAS* 2014. 대부분의 사람이 1년 동안 재출현 없이 지내려면 저장소를 약 2000배 줄여야 한다는 추정. <https://www.pnas.org/doi/10.1073/pnas.1406663111>
-- Pinkevych 등, *PLoS Pathogens* 2015. 재활성화가 약 6일(5.1–7.6일)에 한 번이라는 추정. 약 1년을 기대하려면 50–70배 감소가 필요하다는 추정. <https://journals.plos.org/plospathogens/article?id=10.1371%2Fjournal.ppat.1005000>
-- Pinkevych 등, *eLife* 2019. SIV에서 DNA가 100배 늘어도 재활성화 빈도는 2배만 늘었다. <https://pubmed.ncbi.nlm.nih.gov/31650954/>
-- 측정 실패율의 후보는 [프로젝트 1](../ipda-q4-mismatch/README.md)이 인용한 공개 비율이다. Kinloch 등의 13/46 (28%), Gaebler 등의 7/39 (18%), Arikatla 등의 민감도 18–53%. 어느 값을 기본으로 쓸지는 코드를 쓰기 전에 이 문서에 고정한다. 지금은 고정하지 않았다.
+- Hill et al., *PNAS* 2014. An estimate that the reservoir would need to be reduced about 2,000-fold for most people to go a year without rebound. <https://www.pnas.org/doi/10.1073/pnas.1406663111>
+- Pinkevych et al., *PLoS Pathogens* 2015. An estimate that reactivation occurs about once every 6 days (5.1–7.6 days). An estimate that a 50–70-fold reduction would be needed to expect about a year. <https://journals.plos.org/plospathogens/article?id=10.1371%2Fjournal.ppat.1005000>
+- Pinkevych et al., *eLife* 2019. In SIV, about 100-fold higher PBMC DNA was associated with about a 2-fold reactivation frequency. <https://pubmed.ncbi.nlm.nih.gov/31650954/>
+- Candidate measurement-failure rates are the published proportions cited by [project 1](../ipda-q4-mismatch/README.md). Kinloch et al., 13/46 (28%); Gaebler et al., 7/39 (18%); Arikatla et al., sensitivity 18–53%. Which value is the default is fixed in this note before code is written. It is not fixed now.
 
-사람 간 재활성화 속도와 증식의 분포도 아직 정하지 않았다. 형태를 고르기 전에 그 선택과 근거 문장을 이 README에 적는다. 고른 뒤에 나온 상관만 결과로 적는다.
+The distribution of reactivation rate and growth across people is not chosen yet. Before a form is chosen, that choice and the sentence that justifies it are written in this README. Only the correlation that comes after the choice is written as a result.
 
-## 계획된 방법
+## Planned method
 
-아직 실행하지 않았다.
+Not run yet.
 
-1. 재활성화 시각을 사람마다 다른 속도로 두고, 재출현 후 증식도 사람마다 다르게 둔다. 분포의 이름과 폭은 1번 문장을 쓰기 전에는 정하지 않는다.
-2. 저장소 크기의 관측에 푸아송 계수 잡음을 더한다.
-3. 일부 관측을 측정 실패로 빼거나 잘못 읽게 한다. 실패율은 위의 공개 비율 안에서 고른다.
-4. 관측된 크기와 재출현 시간의 상관이 어디까지 올라가는지 본다.
-5. 잡음과 실패율을 0으로 둔 경우와, 공개된 실패율을 둔 경우를 나란히 적는다. 그래야 r ≈ −0.37이 측정 한계 쪽에 있는지, 생물학 쪽에 있는지를 결과가 말할 수 있다. 그 비교는 아직 없다.
+1. Give each person a reactivation time drawn from their own rate, and give post-rebound growth its own value for each person. The name and width of the distribution are not chosen before sentence 1 is written.
+2. Add Poisson counting noise to the observed reservoir size.
+3. Drop or misread some observations as measurement failures. The failure rate is chosen from the published proportions above.
+4. See how high the correlation between observed size and time to rebound can go.
+5. Write the case with noise and failure rate set to zero beside the case that uses a published failure rate. Only then can a result say whether r ≈ −0.37 sits on the measurement-limit side or the biology side. That comparison does not exist yet.
 
-코드 파일은 아직 없다. `requirements.txt`의 패키지는 주석이며, 설치하거나 실행하지 않았다. 출력 파일을 만들 자리는 [data/README.md](data/README.md)에 설명해 두었고, 지금은 비어 있다.
+There is no code file yet. The packages in `requirements.txt` are comments, and they have not been installed or run. Where output files would go is described in [data/README.md](data/README.md), and that place is empty now.
 
-## 한계
+## Limits
 
-- 이 시뮬레이션은 임상 시험의 재분석이 아니다. A5345 개인 수준 자료를 쓰지 않는다.
-- 상한은 넣은 가정의 상한이다. 분포를 정하기 전에 숫자를 적지 않는다.
-- Hill의 약 2000배와 Pinkevych의 50–70배는 서로 다른 추정이다. 이 프로젝트가 어느 쪽을 채택했는지는 아직 없고, 질문도 그 배수를 다시 추정하는 것이 아니다.
-- 혈액 밖 저장소, 면역 반응, 약물의 잔류는 이 시뮬레이션의 기본 항에 들어 있지 않다. 그것들을 빼는 일이 곧 그것들이 작다는 뜻은 아니다.
+- This simulation is not a reanalysis of a clinical trial. Individual-level A5345 data are not used.
+- The ceiling is the ceiling of the assumptions that were put in. No number is written before the distribution is chosen.
+- Hill’s roughly 2,000-fold and Pinkevych’s 50–70-fold are different estimates. This project has not adopted either, and the question is not to estimate those folds again.
+- Reservoirs outside the blood, immune responses, and residual drug are not in the default terms of this simulation. Leaving them out does not mean they are small.
