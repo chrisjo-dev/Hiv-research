@@ -1,158 +1,158 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>배경 조사: HIV 치료제 (계산)</title>
-  <meta name="description" content="HIV 약제 내성과 장기 독성에 대한 앞선 계산 연구 계획. 현재 연구 질문은 HIV 저장소 측정 문제이다. 조원상. 소속 기관 없음.">
-  <meta name="author" content="조원상 (Wonsang Jo)">
+  <title>Background survey: HIV therapeutics (computational)</title>
+  <meta name="description" content="An earlier computational plan on HIV drug resistance and long-term toxicity. The current research question is the HIV reservoir measurement problem. Wonsang Jo (Chris Jo). No institutional affiliation.">
+  <meta name="author" content="Wonsang Jo (Chris Jo)">
   <meta name="theme-color" content="#7f1d1d">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%237f1d1d'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-  <a class="skip" href="#content">본문으로 이동</a>
+  <a class="skip" href="#content">Skip to content</a>
   <header>
     <div class="wrap">
-      <p class="kicker">배경 조사 · 앞선 계획</p>
-      <h1>HIV 치료제 연구 (계산)</h1>
+      <p class="kicker">Background survey · Earlier plan</p>
+      <h1>HIV therapeutics research (computational)</h1>
       <p class="deck">
-        이 페이지는 저장소를 저장소 측정 문제로 좁히기 전에 적어 둔 치료제 조사이다.
-        지우지 않고 배경으로 남긴다. 주장과 범위는 그때와 같고, 새 결과를 더하지 않았다.
+        This page is the therapeutics survey written before the repository was narrowed to the reservoir measurement problem.
+        It is kept as background, not deleted. The claims and scope are those of that survey, and no new result has been added.
       </p>
       <p class="byline">
-        조원상 (Wonsang Jo) · 독립 연구자 · 대한민국 · 소속 기관 없음<br>
+        Wonsang Jo (Chris Jo) · Independent researcher · South Korea · No institutional affiliation<br>
         <a href="https://github.com/chrisjo-dev">GitHub @chrisjo-dev</a>
         ·
-        <a href="../index.html">현재 연구 질문</a>
+        <a href="../index.html">Current research question</a>
       </p>
       <ul class="pills">
-        <li>초기 단계</li>
-        <li>비상업</li>
-        <li>공개 과학</li>
-        <li>결과 없음</li>
+        <li>Early stage</li>
+        <li>Non-commercial</li>
+        <li>Open science</li>
+        <li>No results</li>
         <li>MIT License</li>
       </ul>
     </div>
   </header>
 
   <main id="content">
-    <nav class="toc" aria-label="목차">
+    <nav class="toc" aria-label="Contents">
       <ol>
-        <li><a href="../index.html">현재 연구 질문</a></li>
-        <li><a href="#problem">문제</a></li>
-        <li><a href="#targets">표적</a></li>
-        <li><a href="#methods">방법</a></li>
-        <li><a href="#roadmap">로드맵</a></li>
-        <li><a href="#open-science">공개 과학</a></li>
-        <li><a href="#structure">그때의 구조</a></li>
+        <li><a href="../index.html">Current research question</a></li>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#targets">Targets</a></li>
+        <li><a href="#methods">Methods</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#open-science">Open science</a></li>
+        <li><a href="#structure">The structure written then</a></li>
       </ol>
     </nav>
 
     <section class="card" id="problem">
-      <h2>연구 문제</h2>
+      <h2>Research problem</h2>
       <p class="note">
-        현재 연구 질문은 <a href="../index.html">HIV 저장소 측정 문제</a>이다.
-        이 페이지에 적힌 절차는 실행하지 않았다.
+        The current research question is the <a href="../index.html">HIV reservoir measurement problem</a>.
+        The procedures written on this page were not run.
       </p>
       <p>
-        병용 항레트로바이러스 치료로 많은 사람이 오래 산다.
-        열려 있는 문제는 두 가지이다. <strong>약제 내성</strong>과 <strong>장기 독성</strong>.
+        Combination antiretroviral therapy lets many people live a long time.
+        Two problems remain open. <strong>Drug resistance</strong> and <strong>long-term toxicity</strong>.
       </p>
       <p>
-        HIV는 오류가 잦은 역전사효소로 유전체를 복제한다.
-        그래서 약의 감수성을 떨어뜨리는 돌연변이가 치료 중에 선택될 수 있다.
-        요법이 효과를 잃고, 나중에 쓸 수 있는 약이 좁아진다.
-        효과가 남는 약은 평생 먹는다.
-        누적 독성 — 대사, 신장, 심혈관, 뼈, 그 밖에 계열에 따른 독성 —
-        은 치료 문제의 일부이다.
+        HIV copies its genome with an error-prone reverse transcriptase.
+        Mutations that reduce drug susceptibility can therefore be selected during treatment.
+        A regimen can lose its effect, and the drugs still available later become fewer.
+        Drugs that still work are taken for life.
+        Cumulative toxicity — metabolic, renal, cardiovascular, bone, and other class-specific toxicities —
+        is part of the treatment problem.
       </p>
       <p>
-        이 조사의 계산 질문은 이것이다.
-        공개된 생리활성, 구조, 내성 자료로 후보 분자를 비교할 때,
-        예측된 활성과 알려진 내성 부담을 함께 볼 수 있는가.
-        계획의 설명이다. 임상 연구가 아니고, 측정값을 보고하지 않는다.
+        The computational question of this survey is this.
+        When candidate molecules are compared using public bioactivity, structure, and resistance data,
+        can predicted activity and the known resistance burden be read together?
+        This is a description of a plan. It is not a clinical study, and it reports no measured value.
       </p>
       <p class="note">
-        의료 조언이 아니다. 치료의 시작, 중단, 변경을 권하지 않는다.
+        This is not medical advice. It does not recommend starting, stopping, or changing treatment.
       </p>
     </section>
 
     <section class="card" id="targets">
-      <h2>네 표적</h2>
+      <h2>Four targets</h2>
       <p>
-        계획된 범위는 HIV-1 단백질 네 가지이다.
-        표적을 적었다고 화합물, 도킹 자세, 순위가 있다는 뜻은 아니다.
+        The planned scope is four HIV-1 proteins.
+        Naming a target does not mean that a compound, a docked pose, or a ranking exists.
       </p>
       <div class="grid">
         <article class="target">
-          <h3>단백질분해효소 (protease)</h3>
-          <p>바이러스 다단백질을 성숙 단백질로 자른다. 공개 구조, 생리활성, 내성 주석이 많은 오랜 약 표적이다.</p>
+          <h3>Protease</h3>
+          <p>Cleaves viral polyproteins into mature proteins. A long-standing drug target with many public structures, bioactivities, and resistance annotations.</p>
         </article>
         <article class="target">
-          <h3>역전사효소 (reverse transcriptase)</h3>
-          <p>바이러스 RNA를 DNA로 복사한다. 뉴클레오시드 억제제와 비뉴클레오시드 억제제의 표적이며, 내성 기록이 촘촘하다.</p>
+          <h3>Reverse transcriptase</h3>
+          <p>Copies viral RNA into DNA. The target of nucleoside and non-nucleoside inhibitors, with a dense resistance record.</p>
         </article>
         <article class="target">
-          <h3>통합효소 (integrase)</h3>
-          <p>바이러스 DNA를 숙주 유전체에 넣는다. 통합효소 가닥 전달 억제제(integrase strand-transfer inhibitor)의 표적이다. 내성은 아직 문제이다.</p>
+          <h3>Integrase</h3>
+          <p>Inserts viral DNA into the host genome. The target of integrase strand-transfer inhibitors. Resistance is still a problem.</p>
         </article>
         <article class="target">
-          <h3>캡시드 (capsid)</h3>
-          <p>바이러스 핵심을 이루고 수송에 관여한다. 더 새로운 억제제 계열이다. 세 고전적 효소 밖에서도 같은 공개 자료 절차를 시험하려고 넣었다.</p>
+          <h3>Capsid</h3>
+          <p>Forms the viral core and takes part in transport. A newer inhibitor class. It was included so the same public-data procedure could be tried outside the three classical enzymes.</p>
         </article>
       </div>
     </section>
 
     <section class="card" id="methods">
-      <h2>방법</h2>
-      <p>아래 절차는 계획이다. 이 조사를 위해 실행한 적은 없다.</p>
+      <h2>Methods</h2>
+      <p>The procedures below are a plan. They have not been run for this survey.</p>
       <ul>
-        <li><strong>공개 자료.</strong> 생리활성은 <a href="https://www.ebi.ac.uk/chembl/">ChEMBL</a>, 실험 구조는 <a href="https://www.rcsb.org/">Protein Data Bank</a>, 내성 주석은 <a href="https://hivdb.stanford.edu/">Stanford HIV Drug Resistance Database (HIVDB)</a>. 표로 정리하면 접근 날짜, 식별자, 원 조건을 함께 둔다.</li>
-        <li><strong>분자 도킹.</strong> 공개 구조에 대한 재현 가능한 절차를, 효과가 있다는 증거가 아니라 기하학적 기준선으로 쓴다.</li>
-        <li><strong>기계학습 활성 모형.</strong> 공개 시험 자료만으로 맞춘다. 분할, 지표, 모형이 실패하는 사례가 방법의 일부이다.</li>
-        <li><strong>내성을 반영한 후보 순위.</strong> 활성 추정과 HIVDB 내성 주석을 함께 읽는다. 활성이 있어 보여도 알려진 내성 부담 위에 있는 분자를, 그 부담이 없는 것처럼 다루지 않는다.</li>
-        <li><strong>언어 모형.</strong> 문헌 분류, 코드, 문서에 쓸 수 있다. 연구자가 출처와 출력을 확인한다. 모형이 쓴 문장은 결과가 아니다.</li>
+        <li><strong>Public data.</strong> Bioactivity from <a href="https://www.ebi.ac.uk/chembl/">ChEMBL</a>, experimental structures from the <a href="https://www.rcsb.org/">Protein Data Bank</a>, and resistance annotations from the <a href="https://hivdb.stanford.edu/">Stanford HIV Drug Resistance Database (HIVDB)</a>. A table would carry the access date, identifiers, and original conditions together.</li>
+        <li><strong>Molecular docking.</strong> A reproducible procedure on public structures, used as a geometric baseline rather than as evidence that a compound works.</li>
+        <li><strong>Machine-learning activity models.</strong> Fit only on public test data. The split, the metrics, and the cases where the model fails are part of the method.</li>
+        <li><strong>Ranking that includes resistance.</strong> Read the activity estimate together with HIVDB resistance annotations. A molecule that looks active is not treated as if it had no known resistance burden.</li>
+        <li><strong>Language models.</strong> May be used for literature sorting, code, and documents. The researcher checks sources and outputs. A sentence written by a model is not a result.</li>
       </ul>
       <p class="note">
-        바이러스를 설계하거나 합성하거나 배양하지 않는다.
-        출판된 데이터베이스와 계산 비교만 쓴다.
+        No virus is designed, synthesized, or cultured.
+        Only published databases and computational comparison are used.
       </p>
     </section>
 
     <section class="card" id="roadmap">
-      <h2>로드맵</h2>
-      <p>네 단계 모두 계획이다. 시작이나 완료로 표시하지 않는다. 성능 숫자가 없다.</p>
-      <p class="scroll-hint">좁은 화면에서는 아래 표를 옆으로 밀어 읽습니다.</p>
+      <h2>Roadmap</h2>
+      <p>All four stages are plans. None is marked started or finished. There are no performance numbers.</p>
+      <p class="scroll-hint">On a narrow screen, scroll the table sideways.</p>
       <div class="table-scroll">
         <table>
           <thead>
             <tr>
-              <th>단계</th>
-              <th>이름</th>
-              <th>목표</th>
+              <th>Stage</th>
+              <th>Name</th>
+              <th>Aim</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>1</td>
-              <td>자료 정리</td>
-              <td>네 표적에 대한 공개 ChEMBL, PDB, HIVDB 기록을 모은다. 식별자, 접근 날짜, 필터, 재배포 조건을 문서화한다.</td>
+              <td>Data curation</td>
+              <td>Gather public ChEMBL, PDB, and HIVDB records for the four targets. Document identifiers, access dates, filters, and redistribution terms.</td>
             </tr>
             <tr>
               <td>2</td>
-              <td>기준 도킹과 기계학습 모형</td>
-              <td>정리된 공개 집합에 도킹 절차와 단순한 활성 모형을 고정한다. 기준선이 어디서 실패하는지를 포함해 절차를 공개한다.</td>
+              <td>Baseline docking and machine-learning models</td>
+              <td>Fix a docking procedure and a simple activity model on the curated public set. Publish the procedure, including where the baseline fails.</td>
             </tr>
             <tr>
               <td>3</td>
-              <td>내성을 반영한 순위</td>
-              <td>예측 활성과 알려진 내성 주석을 함께 써서 후보를 순위에 올린다. 목록은 계산 연구 산출물이며, 효능의 증거가 아니다.</td>
+              <td>Ranking that includes resistance</td>
+              <td>Rank candidates using predicted activity together with known resistance annotations. The list would be a computational research product, not evidence of efficacy.</td>
             </tr>
             <tr>
               <td>4</td>
-              <td>공개 보고와 배포</td>
-              <td>방법을 앞에 둔 공개 보고를 쓰고, 코드와 재배포 가능한 파생 표를 MIT 라이선스로 낸다.</td>
+              <td>Public report and release</td>
+              <td>Write a public report that puts the methods first, and release code and redistributable derived tables under the MIT License.</td>
             </tr>
           </tbody>
         </table>
@@ -160,26 +160,26 @@
     </section>
 
     <section class="card" id="open-science">
-      <h2>공개 과학</h2>
+      <h2>Open science</h2>
       <ul>
-        <li>대한민국의 조원상이 독립적으로 한다. 대학, 회사, 병원, 자금 지원 기관에 소속되어 있지 않다.</li>
-        <li>비상업. 라이선스는 MIT이고, 저작권은 2026년 조원상 (Wonsang Jo)에게 있다.</li>
-        <li>입력은 공개 데이터베이스이다. 환자를 식별할 수 있는 자료와 공개되지 않은 독점 집합은 범위 밖이다.</li>
-        <li>상위 라이선스가 재배포를 허용하지 않으면 그 파생 표는 이 저장소에 넣지 않는다.</li>
-        <li>방법, 코드, 음성 결과는 순위와 같은 가시성으로 낼 예정이다.</li>
-        <li>인용할 결과, 프리프린트, 논문이 없다. 이 페이지가 그것들을 만들지 않는다.</li>
+        <li>Done independently by Wonsang Jo (Chris Jo) in South Korea. No affiliation with a university, company, hospital, or funding agency.</li>
+        <li>Non-commercial. The license is MIT, and the copyright is held by Wonsang Jo (Chris Jo), 2026.</li>
+        <li>Inputs are public databases. Identifiable patient data and unpublished proprietary sets are outside the scope.</li>
+        <li>If an upstream license does not allow redistribution, that derived table is not placed in this repository.</li>
+        <li>Methods, code, and negative results are to be released with the same visibility as rankings.</li>
+        <li>There is no result, preprint, or paper to cite. This page does not create them.</li>
       </ul>
       <p>
-        출처와 정정: <a href="https://github.com/chrisjo-dev/Hiv-research">github.com/chrisjo-dev/Hiv-research</a>.
+        Sources and corrections: <a href="https://github.com/chrisjo-dev/Hiv-research">github.com/chrisjo-dev/Hiv-research</a>.
       </p>
     </section>
 
     <section class="card" id="structure">
-      <h2>그때 적어 둔 저장소 구조</h2>
+      <h2>The repository layout written then</h2>
       <p>
-        아래 디렉터리는 이 조사를 적을 때의 예정 배치이다. 만들지 않았다.
-        저장소의 현재 배치는 저장소 측정 문제의 두 프로젝트이고,
-        루트 <a href="../README.md">README.md</a>에 있다.
+        The directories below were the intended layout when this survey was written. They were not created.
+        The repository’s current layout is the two projects on the reservoir measurement problem,
+        and it is in the root <a href="../README.md">README.md</a>.
       </p>
       <pre>README.md
 index.html
@@ -193,13 +193,13 @@ docs/</pre>
   </main>
 
   <footer>
-    <nav aria-label="바닥 링크">
-      <a href="../index.html">현재 연구 질문</a>
-      <a href="../background/survey.html">배경 조사</a>
+    <nav aria-label="Footer">
+      <a href="../index.html">Current research question</a>
+      <a href="../background/survey.html">Background survey</a>
       <a href="https://github.com/chrisjo-dev/Hiv-research">GitHub</a>
       <a href="../LICENSE">MIT License</a>
     </nav>
-    <p>© 2026 조원상 (Wonsang Jo) · 독립 연구자 · 소속 없음</p>
+    <p>© 2026 Wonsang Jo (Chris Jo) · Independent researcher · No affiliation</p>
   </footer>
 </body>
 </html>

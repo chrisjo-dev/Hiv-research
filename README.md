@@ -1,169 +1,169 @@
-# HIV 저장소 측정 문제
+# The HIV reservoir measurement problem
 
-완치 임상시험은 치료가 들었는지 판단하기 어렵다. 남은 복제 가능한 HIV(replication-competent HIV)를 정확히 재지 못하기 때문이다. 이 저장소는 그 측정 문제 하나에 대한 계산 연구 계획이다. 결과를 보고하지 않는다.
+Cure trials have trouble judging whether a treatment worked, because the remaining replication-competent HIV cannot be measured accurately. This repository is a computational research plan for that one measurement problem. It does not report results.
 
-**조원상 (Wonsang Jo)** — 독립 연구자, 대한민국. 소속 기관이 없다. 습식 실험실이 없다.  
-GitHub: [@chrisjo-dev](https://github.com/chrisjo-dev) · 공개 페이지: <https://chrisjo-dev.github.io/Hiv-research/>
+**Wonsang Jo (Chris Jo)** — independent researcher, South Korea. No institutional affiliation. No wet lab.  
+GitHub: [@chrisjo-dev](https://github.com/chrisjo-dev) · Public page: <https://chrisjo-dev.github.io/Hiv-research/>
 
 | | |
 | --- | --- |
-| 상태 | 초기 단계. 여기 적힌 두 프로젝트는 계획이며, 시작하지 않았다. |
-| 범위 | 계산만 한다. 공개 자료에서 시작한다. 환자 식별 자료는 쓰지 않는다. |
-| 숫자 | 아래 통계는 인용한 논문의 값이다. 이 저장소가 계산한 결과가 아니다. |
-| 사용 | 비상업 공개 과학. 의료 조언이 아니고, 임상 연구가 아니다. |
-| 라이선스 | [MIT License](LICENSE) © 2026 조원상 (Wonsang Jo) |
+| Status | Early stage. The two projects written here are plans, and neither has started. |
+| Scope | Computation only. The work starts from public material. Identifiable patient data are not used. |
+| Numbers | The statistics below are values from the cited papers. They are not results calculated by this repository. |
+| Use | Non-commercial open science. Not medical advice, and not a clinical study. |
+| License | [MIT License](LICENSE) © 2026 Wonsang Jo (Chris Jo) |
 
-앞선 치료제 조사(약제 내성, 장기 독성, 네 단백질 표적)는 지우지 않았다. [배경 조사](background/survey.html)에 그대로 옮겨 두었다.
+An earlier therapeutics survey (drug resistance, long-term toxicity, four protein targets) was not deleted. It was moved as it stood into the [background survey](background/survey.html).
 
-## 연구 질문
+## Research question
 
-항레트로바이러스 치료를 멈추면 바이러스혈증이 돌아오는 사람이 대부분이다. 완치 임상시험은 그 재출현(viral rebound)이 늦어지거나 없어지는지로 효과를 보려 한다. 그러려면 치료 중에 남은 복제 가능한 HIV의 양을 재야 한다.
+When antiretroviral therapy stops, viremia returns in most people. Cure trials look for an effect in whether that viral rebound is delayed or absent. That requires a measure, during therapy, of the remaining replication-competent HIV.
 
-널리 가정된 전제는, 온전한 프로바이러스(intact provirus)를 세면 치료 중단 후 재출현까지의 시간을 예측할 수 있다는 것이다. 아래 자료는 그 전제를 뒷받침하지 않는다. A5345의 만성 치료군 가운데 IPDA 값이 있는 30명에서는 Spearman r = −0.37 (본문 P = 0.04, 표 P = 0.044)가 보고되었다. 더 큰 통합 분석에서는 온전한 HIV DNA와 재출현 지연의 유의한 연관이 없었다.
+A widely assumed premise is that counting intact proviruses can predict the time to rebound after treatment stops. The material below does not support that premise. In ACTG A5345, among the 30 people in the chronic-treatment group who had an IPDA value, Spearman r = −0.37 was reported (P = 0.04 in the text, P = 0.044 in the table). In a larger pooled analysis, intact HIV DNA had no significant association with delayed rebound.
 
-이 저장소가 묻는 것은 두 가지이다.
+This repository asks two things.
 
-1. IPDA와 Q4 프라이머·프로브는 아형과 지역의 서열 불일치 때문에 얼마나 자주 실패하는가.
-2. 재활성화의 생물학적 변동과 측정의 잡음을 넣으면, 저장소 크기와 재출현 시간 사이의 상관은 어디까지 올라갈 수 있는가. 관측된 r ≈ −0.37은 측정의 한계인가, 생물학의 한계인가.
+1. How often do IPDA and Q4 primers and probes fail because of sequence mismatch by subtype and region?
+2. Once biological variation in reactivation and noise in measurement are included, how high can the correlation between reservoir size and time to rebound go? Is the observed r ≈ −0.37 a limit of measurement, or a limit of the biology?
 
-두 질문 모두 아직 답이 없다.
+Neither question has an answer yet.
 
-## 왜 아직 풀리지 않았는가
+## Why it is still unsolved
 
-측정법끼리 같은 시료를 다르게 읽고, 어느 방법도 복제 가능한 저장소를 그대로 세지 못한다.
+Assays read the same sample differently, and no method counts the replication-competent reservoir as it is.
 
-- **온전한 DNA를 세는 법과 바이러스를 길러 세는 법이 어긋난다.** IPDA와 QVOA의 상관은 Pearson r = 0.48 (p = 0.003, n = 35)이었다. 그림의 시료는 36개이고 상관에 넣은 시료는 35개이다 (Bruner 등, *Nature* 2019).
-- **같은 시료에서도 온전한 수의 정의에 따라 수십 배가 갈린다.** IPDA는 Q4PCR보다 온전한 프로바이러스를 약 40배 많이 측정했고, 추정 반감기는 108개월과 65개월이었다. 모형의 일부는 이 차이를 결함 프로바이러스의 오분류로 설명한다 (Reeves 등, *Nature Communications* 2023).
-- **길러서 세는 법은 낮게 센다.** 유도되지 않은 클론 213개 중 11.7%가 온전한 유전체를 가졌고, 저장소는 최대 60배 더 클 수 있다 (Ho 등, *Cell* 2013).
-- **프라이머가 서열에 안 맞으면 온전한 바이러스가 있어도 0으로 읽힌다.** 북미 아형 B에서 IPDA 실패는 13/46 (28%)이었고, 13건 모두 프로브 불일치 또는 프라이머 3′ 말단 불일치였다. 시험한 11건 모두에서 복제 가능한 바이러스가 나왔다 (Kinloch 등, 2021). 다른 코호트에서는 7/39 (18%)가 증폭에 실패했다 (Gaebler 등, 2021). 이 7건 전부가 3′ 말단 불일치였다고 그 논문은 적지 않는다. 아형 A1/D에는 축퇴 염기 IPDA-A1D가 필요했다 (Lee 등, 2024). 지금의 불일치 기준이 실험적 성공을 맞힌 민감도는 18–53% (정의별로 53%, 47%, 18%)이고, 특이도는 67–100%이다. 실패를 맞힌 민감도가 아니다 (Arikatla 등, 2025).
-- **거의 전장 서열도 정의가 하나로 고정되어 있지 않다.** 긴 바깥 PCR은 전장 프로바이러스의 약 70%를 놓치고, ‘온전한’의 정의는 실험실마다 다르다 (White 등, 2022).
-- **혈액은 림프구의 일부만 담는다.** 순환 림프구는 1–2%이고, 98%를 넘는 림프구는 조직에 있다 (Massanella와 Richman, *JCI* 2016).
+- **Counting intact DNA and growing out virus do not agree.** The IPDA–QVOA correlation was Pearson r = 0.48 (p = 0.003, n = 35). The figure has 36 samples and the correlation uses 35 (Bruner et al., *Nature* 2019).
+- **On the same samples, the intact count can differ by tens of fold depending on the definition.** IPDA measured about 40-fold more intact proviruses than Q4PCR, and the estimated half-lives were 108 months and 65 months. Part of the model explains the difference as misclassification of defective proviruses (Reeves et al., *Nature Communications* 2023).
+- **Growing virus out undercounts.** 11.7% of 213 non-induced clones had an intact genome, and the reservoir may be up to 60-fold larger (Ho et al., *Cell* 2013).
+- **If the primer does not match the sequence, intact virus can be read as zero.** In North American subtype B, IPDA failed in 13/46 (28%), and all 13 had a probe mismatch or a mismatch at the primer 3′ end. Replication-competent virus was recovered in all 11 cases tested (Kinloch et al., 2021). In another cohort, 7/39 (18%) failed to amplify (Gaebler et al., 2021). That paper does not say that all 7 were 3′-end mismatches. Subtypes A1/D required an IPDA-A1D with degenerate bases (Lee et al., 2024). Current mismatch rules called experimental success with sensitivity 18–53% (53%, 47%, and 18% by definition) and specificity 67–100%. This is not sensitivity for calling failure (Arikatla et al., 2025).
+- **Near-full-length sequencing does not have one fixed definition either.** The long outer PCR misses about 70% of full-length proviruses, and laboratories do not share one definition of intact (White et al., 2022).
+- **Blood holds only some of the lymphocytes.** 1–2% of lymphocytes circulate, and more than 98% are in tissue (Massanella and Richman, *JCI* 2016).
 
-그래서 완치 임상시험의 음성 결과는, 저장소가 그대로인 것인지 측정이 못 본 것인지 가르기 어렵다.
+A negative result in a cure trial is therefore hard to split into “the reservoir was unchanged” and “the measurement did not see it.”
 
-## 근거
+## Evidence
 
-음의 상관(r < 0)은 측정값이 클수록 재출현이 빠르다는 방향이다. 위험비(HR)가 1보다 크면, 그 모형에서 측정값이 높을수록 사건이 빠르다.
+A negative correlation (r < 0) means that a larger measured value goes with faster rebound. A hazard ratio (HR) above 1 means that, in that model, a higher measured value goes with a sooner event.
 
-### 재출현, 치료 후 통제
+### Rebound and post-treatment control
 
-| 연구 | 대상 | 보고된 연관 | 출처 |
+| Study | Participants | Reported association | Source |
 | --- | --- | --- | --- |
-| Li 등, *JCI Insight* 2024 | ACTG A5345. 평가 가능한 45명(만성 치료 33명, 초기 치료 12명). 재출현 중앙값 22일(범위 13–230일). 1차 시점은 확인된 혈장 HIV RNA 1,000 copies/mL 이상 | 만성 치료군 중 IPDA 값이 있는 30명에서 온전한 프로바이러스 DNA와 재출현 시간의 Spearman r = −0.37. 본문 P = 0.04, 표 P = 0.044. 전체 45명에서 스플라이싱되지 않은 세포 연관 RNA(unspliced CA-RNA) r = −0.26, P = 0.08. 초기 치료 12명에서 잔존 바이러스혈증(iSCA) r = −0.68. 본문 P = 0.02, 표 P = 0.015 | [PMC10967395](https://pmc.ncbi.nlm.nih.gov/articles/PMC10967395/) |
-| Ma 등, *Immunity* 2026 | 75명. A5345 41명과 덴마크 코호트 3개(CLEAR, TEACH, REDUC) 34명 | 온전한 HIV DNA와 재출현 지연의 유의한 연관은 없었다. 덴마크 세 코호트에서 경향의 방향은 달랐고, 어느 코호트도 유의하지 않았다 | [PMC13245417](https://pmc.ncbi.nlm.nih.gov/articles/PMC13245417/) |
-| Lu 등, *PNAS* 2018 | 광범위 중화항체(bNAb) 투여 후 치료 중단, 12명 | 투여 전 온전한 프로바이러스 수는 재출현 시점과 상관하지 않았다 (P = 0.69). 정량 분석에서는 시료가 부족한 1명을 뺐다. 재출현 혈장 서열은 대체로 온전한 프로바이러스들의 재조합으로 설명되었다 | [PMC6275529](https://pmc.ncbi.nlm.nih.gov/articles/PMC6275529/) |
-| Sharaf 등, *JCI* 2018 | 치료 후 통제 10명, 비통제 16명 | 총 프로바이러스 수가 지속 관해를 가렸다. 10^6 PBMC당 총 4개를 넘는 사람은 비통제자의 81%, 통제자는 0명이었다. 온전한 수는 그 기준이 되지 못했다. 온전한 수의 중앙값도 약 7배 낮았다(0.04 대 0.28/10^6 PBMC, P < 0.05). 그 대비의 상관계수는 여기 옮기지 않았다 | [PubMed 30024859](https://pubmed.ncbi.nlm.nih.gov/30024859/) |
-| Williams 등, *eLife* 2014 | SPARTAC. 논문이 분석한 참가자는 154명이다. 400 copies/mL 재출현의 생존 곡선은 n = 46이다. 이 위험비를 154명 전체의 계산으로 읽지 않는다 | 치료 중단 시점의 총 HIV-1 DNA는, CD4 세포 수를 함께 넣은 다변량 Cox 모형에서 혈장 HIV-1 RNA 400 copies/mL까지의 재출현 시간을 예측했다. HR 2.68 (95% CI 1.31–5.48), p = 0.0069 | [PMC4199415](https://pmc.ncbi.nlm.nih.gov/articles/PMC4199415/) |
+| Li et al., *JCI Insight* 2024 | ACTG A5345. 45 evaluable people (33 chronic treatment, 12 early treatment). Median rebound 22 days (range 13–230). The primary time point is confirmed plasma HIV RNA at or above 1,000 copies/mL | Among the 30 people in the chronic-treatment group with an IPDA value, intact proviral DNA and time to rebound had Spearman r = −0.37. Text P = 0.04, table P = 0.044. In all 45, unspliced cell-associated RNA (unspliced CA-RNA) r = −0.26, P = 0.08. In 12 early-treatment participants, residual viremia (iSCA) r = −0.68. Text P = 0.02, table P = 0.015 | [PMC10967395](https://pmc.ncbi.nlm.nih.gov/articles/PMC10967395/) |
+| Ma et al., *Immunity* 2026 | 75 people. 41 from A5345 and 34 from three Danish cohorts (CLEAR, TEACH, REDUC) | No significant association between intact HIV DNA and delayed rebound. In the three Danish cohorts the trends pointed in different directions, and none was significant | [PMC13245417](https://pmc.ncbi.nlm.nih.gov/articles/PMC13245417/) |
+| Lu et al., *PNAS* 2018 | Treatment interruption after broadly neutralizing antibodies (bNAbs), 12 people | The pre-infusion intact provirus count did not correlate with the time of rebound (P = 0.69). One person was excluded from the quantitative analysis because of insufficient sample. Rebound plasma sequences were largely explained as recombinants of intact proviruses | [PMC6275529](https://pmc.ncbi.nlm.nih.gov/articles/PMC6275529/) |
+| Sharaf et al., *JCI* 2018 | 10 post-treatment controllers and 16 non-controllers | Total provirus separated sustained remission. Total provirus above 4 copies per 10^6 PBMCs was found in 81% of non-controllers and in none of the controllers. Intact count was not that criterion. The intact median was also about 7-fold lower (0.04 versus 0.28 per 10^6 PBMCs, P < 0.05). The correlation coefficient for that contrast was not carried over here | [PubMed 30024859](https://pubmed.ncbi.nlm.nih.gov/30024859/) |
+| Williams et al., *eLife* 2014 | SPARTAC. The paper analyzed 154 participants. The survival curve for rebound to 400 copies/mL is n = 46. This hazard ratio is not read as a calculation on all 154 | Total HIV-1 DNA at treatment interruption, in a multivariable Cox model that also included CD4 count, predicted time to rebound to plasma HIV-1 RNA of 400 copies/mL. HR 2.68 (95% CI 1.31–5.48), p = 0.0069 | [PMC4199415](https://pmc.ncbi.nlm.nih.gov/articles/PMC4199415/) |
 
-Li 등의 만성 치료군 상관은 전제가 기대하는 방향이고, IPDA 값이 있는 30명에서 P = 0.04이다. 그 한 결과를 전제가 성립하는 근거로 두지 않는다. 같은 논문에서 스플라이싱되지 않은 세포 연관 RNA의 전체 상관은 P = 0.08이었다. 더 큰 Ma 등의 분석은 온전한 HIV DNA와 재출현 지연의 유의한 연관을 보지 못했다. Lu 등에서는 온전한 수와 재출현 시점의 P = 0.69였다. Sharaf 등에서는 총 프로바이러스 수가 치료 후 통제를 가렸고, 온전한 수는 그 기준이 되지 못했다. 온전한 수의 중앙값도 낮았다. Williams 등의 예측 인자는 온전한 DNA가 아니라 중단 시점의 총 HIV-1 DNA였다.
+The chronic-treatment correlation in Li et al. points in the direction the premise expects, and P = 0.04 is for the 30 people with an IPDA value. That single result is not taken as evidence that the premise holds. In the same paper, the correlation for unspliced cell-associated RNA across all participants was P = 0.08. The larger analysis by Ma et al. did not find a significant association between intact HIV DNA and delayed rebound. In Lu et al., the intact count and the time of rebound had P = 0.69. In Sharaf et al., total provirus separated post-treatment control, and intact count was not that criterion. The intact median was also lower. The predictor in Williams et al. was total HIV-1 DNA at interruption, not intact DNA.
 
-### 측정법의 불일치
+### Assay disagreement
 
-| 사실 | 숫자 | 출처 |
+| Fact | Number | Source |
 | --- | --- | --- |
-| IPDA와 QVOA의 상관 | Pearson r = 0.48 (p = 0.003, n = 35). 그림의 시료는 36개 | Bruner 등, *Nature* 2019. [PubMed 30700913](https://pubmed.ncbi.nlm.nih.gov/30700913/) |
-| 같은 시료에서 IPDA와 Q4PCR | IPDA가 온전한 프로바이러스를 약 40배 많이 측정. 추정 반감기 108개월과 65개월. 모형은 차이의 일부를 결함 프로바이러스 오분류로 돌린다 | Reeves 등, *Nature Communications* 2023. [PubMed 37443365](https://pubmed.ncbi.nlm.nih.gov/37443365/) |
-| QVOA가 놓치는 온전한 유전체 | 유도되지 않은 클론 213개 중 11.7%가 온전한 유전체. 저장소는 최대 60배 더 클 수 있다 | Ho 등, *Cell* 2013. [PubMed 24243014](https://pubmed.ncbi.nlm.nih.gov/24243014/) |
-| IPDA 프라이머·프로브 실패, 북미 아형 B | 13/46 (28%). 13건 모두 프로브 불일치 또는 프라이머 3′ 말단 불일치. 시험한 11건 모두에서 복제 가능한 바이러스 회수. 실패를 빼면 IPDA–QVOA 상관이 ρ = 0.03 (p = 0.83)에서 ρ = 0.35 (p = 0.07) | Kinloch 등, *Nature Communications* 2021. [doi:10.1038/s41467-020-20442-3](https://doi.org/10.1038/s41467-020-20442-3) |
-| IPDA 실패, 또 다른 코호트 | 7/39 (18%) | Gaebler 등, *Journal of Virology* 2021. [doi:10.1128/jvi.01986-20](https://journals.asm.org/doi/10.1128/jvi.01986-20) |
-| 아형 A1/D | 축퇴 염기를 넣은 IPDA-A1D가 필요했다 | Lee 등, *Nature Communications* 2024. [s41467-024-48985-9](https://www.nature.com/articles/s41467-024-48985-9) |
-| 현재 불일치 기준의 예측 | 실험적 성공에 대한 민감도 18–53% (53%, 47%, 18%). 특이도 67%, 67%, 100%. 실패를 맞힌 민감도가 아니다 | Arikatla 등, *Viruses* 2025. [PubMed 41305478](https://pubmed.ncbi.nlm.nih.gov/41305478/) |
-| Q4PCR / Q4ddPCR | 표적 4개와 차세대 염기서열. 서열 변이에 덜 민감하다. Q4ddPCR는 99개 시료 중 93개(94%)를 정량했다 | Gaebler 등, *JEM* 2019, [PubMed 31350309](https://pubmed.ncbi.nlm.nih.gov/31350309/). Scheck 등, *Nature Communications* 2026, [s41467-026-69413-0](https://www.nature.com/articles/s41467-026-69413-0) |
-| FLIPS와 거의 전장 서열 | 긴 바깥 PCR이 전장 프로바이러스의 약 70%를 놓친다. ‘온전한’의 정의가 실험실마다 다르다 | White 등, *PLoS Pathogens* 2022. [PubMed 36074794](https://pubmed.ncbi.nlm.nih.gov/36074794/) |
-| 혈액만 채취 | 림프구의 1–2%만 순환한다. 98%를 넘는 림프구는 조직에 있다 | Massanella와 Richman, *JCI* 2016. [PMC4731179](https://pmc.ncbi.nlm.nih.gov/articles/PMC4731179/) |
+| IPDA–QVOA correlation | Pearson r = 0.48 (p = 0.003, n = 35). The figure has 36 samples | Bruner et al., *Nature* 2019. [PubMed 30700913](https://pubmed.ncbi.nlm.nih.gov/30700913/) |
+| IPDA and Q4PCR on the same samples | IPDA measured about 40-fold more intact proviruses. Estimated half-lives 108 months and 65 months. The model attributes part of the difference to misclassification of defective proviruses | Reeves et al., *Nature Communications* 2023. [PubMed 37443365](https://pubmed.ncbi.nlm.nih.gov/37443365/) |
+| Intact genomes missed by QVOA | 11.7% of 213 non-induced clones had an intact genome. The reservoir may be up to 60-fold larger | Ho et al., *Cell* 2013. [PubMed 24243014](https://pubmed.ncbi.nlm.nih.gov/24243014/) |
+| IPDA primer and probe failure, North American subtype B | 13/46 (28%). All 13 had a probe mismatch or a mismatch at the primer 3′ end. Replication-competent virus was recovered in all 11 cases tested. Excluding the failures moved the IPDA–QVOA correlation from ρ = 0.03 (p = 0.83) to ρ = 0.35 (p = 0.07) | Kinloch et al., *Nature Communications* 2021. [doi:10.1038/s41467-020-20442-3](https://doi.org/10.1038/s41467-020-20442-3) |
+| IPDA failure, another cohort | 7/39 (18%) | Gaebler et al., *Journal of Virology* 2021. [doi:10.1128/jvi.01986-20](https://journals.asm.org/doi/10.1128/jvi.01986-20) |
+| Subtypes A1/D | An IPDA-A1D with degenerate bases was required | Lee et al., *Nature Communications* 2024. [s41467-024-48985-9](https://www.nature.com/articles/s41467-024-48985-9) |
+| Prediction by current mismatch rules | Sensitivity 18–53% for experimental success (53%, 47%, 18%). Specificity 67%, 67%, 100%. Not sensitivity for calling failure | Arikatla et al., *Viruses* 2025. [PubMed 41305478](https://pubmed.ncbi.nlm.nih.gov/41305478/) |
+| Q4PCR / Q4ddPCR | Four targets plus next-generation sequencing. Less sensitive to sequence variation. Q4ddPCR quantified 93 of 99 samples (94%) | Gaebler et al., *JEM* 2019, [PubMed 31350309](https://pubmed.ncbi.nlm.nih.gov/31350309/). Scheck et al., *Nature Communications* 2026, [s41467-026-69413-0](https://www.nature.com/articles/s41467-026-69413-0) |
+| FLIPS and near-full-length sequencing | The long outer PCR misses about 70% of full-length proviruses. Laboratories do not share one definition of intact | White et al., *PLoS Pathogens* 2022. [PubMed 36074794](https://pubmed.ncbi.nlm.nih.gov/36074794/) |
+| Blood sampling only | Only 1–2% of lymphocytes circulate. More than 98% of lymphocytes are in tissue | Massanella and Richman, *JCI* 2016. [PMC4731179](https://pmc.ncbi.nlm.nih.gov/articles/PMC4731179/) |
 
-### 이론적 배경
+### Theoretical background
 
-이 배수는 각 논문의 추정이다. 이 저장소가 재현한 값이 아니다.
+These folds are each paper’s estimate. They were not reproduced by this repository.
 
-- Hill 등, *PNAS* 2014. 대부분의 사람이 1년 동안 재출현 없이 지내려면 저장소를 약 2000배 줄여야 한다는 추정. <https://www.pnas.org/doi/10.1073/pnas.1406663111>
-- Pinkevych 등, *PLoS Pathogens* 2015. 재활성화가 약 6일(5.1–7.6일)에 한 번이라는 추정. 약 1년을 기대하려면 50–70배 감소가 필요하다는 추정. <https://journals.plos.org/plospathogens/article?id=10.1371%2Fjournal.ppat.1005000>
-- Pinkevych 등, *eLife* 2019. SIV에서 PBMC DNA가 약 100배 높은 것과 재활성화 빈도가 약 2배인 것이 연관되었다. <https://pubmed.ncbi.nlm.nih.gov/31650954/>
+- Hill et al., *PNAS* 2014. An estimate that the reservoir would need to be reduced about 2,000-fold for most people to go a year without rebound. <https://www.pnas.org/doi/10.1073/pnas.1406663111>
+- Pinkevych et al., *PLoS Pathogens* 2015. An estimate that reactivation occurs about once every 6 days (5.1–7.6 days). An estimate that a 50–70-fold reduction would be needed to expect about a year. <https://journals.plos.org/plospathogens/article?id=10.1371%2Fjournal.ppat.1005000>
+- Pinkevych et al., *eLife* 2019. In SIV, about 100-fold higher PBMC DNA was associated with about a 2-fold reactivation frequency. <https://pubmed.ncbi.nlm.nih.gov/31650954/>
 
-DNA 양이 크게 달라도 재활성화 빈도는 조금만 달라질 수 있다. 그러면 측정이 완벽해도 저장소 크기와 재출현 시간의 상관은 낮을 수 있다. 그 상한이 얼마인지는 프로젝트 2의 질문이고, 아직 계산하지 않았다.
+A large difference in DNA can go with only a small difference in reactivation frequency. The correlation between reservoir size and time to rebound can then stay low even if measurement is perfect. What that ceiling is is the question of project 2, and it has not been calculated.
 
-## 두 프로젝트
+## Two projects
 
-둘 다 계획이다. 코드, 적합된 계수, 예측 실패율, 시뮬레이션 출력은 없다. 공개 페이지의 그림은 인용한 논문의 값과 계획의 도식이다. 예상 주 수는 작업량의 대략적인 추정이지 달력이 아니다.
+Both are plans. There is no code, no fitted coefficient, no predicted failure rate, and no simulation output. The figures on the public pages are values from the cited papers and schematics of the plans. The expected week counts are rough estimates of effort, not a calendar.
 
-### 1. IPDA / Q4 불일치의 아형 횡단 분석 (주 프로젝트)
+### 1. Cross-subtype analysis of IPDA / Q4 mismatch (main project)
 
-예상 6–10주. 공개 페이지: [projects/ipda-q4-mismatch/index.html](projects/ipda-q4-mismatch/index.html). 작업 문서: [projects/ipda-q4-mismatch/README.md](projects/ipda-q4-mismatch/README.md).
+About 6–10 weeks of effort. Public page: [projects/ipda-q4-mismatch/index.html](projects/ipda-q4-mismatch/index.html). Working note: [projects/ipda-q4-mismatch/README.md](projects/ipda-q4-mismatch/README.md).
 
-공개 프로바이러스 서열에서 IPDA와 Q4 프라이머·프로브의 불일치 위치와 개수를 센다. 3′ 말단에 더 큰 가중치를 둘 수 있는 결합 실패 모형을, 위의 공개 실패 사례에 맞추고 확인한다. 가중치와, 맞추는 사례와 확인하는 사례의 분할은 모형을 보기 전에 프로젝트 문서에 고정한다. 지금은 고정하지 않았다. 이어서 아형과 지역별 예측 실패율을 정리하고, 축퇴 프라이머를 제안한다.
+Count the positions and number of IPDA and Q4 primer and probe mismatches in public proviral sequences. Fit and check a binding-failure model that can put more weight on the 3′ end, using the public failure cases above. The weights, and the split between cases used to fit and cases used to check, are fixed in the project note before the model is looked at. They are not fixed now. The plan is then to summarize predicted failure by subtype and region and to propose degenerate primers.
 
-제안의 실험 확인은 범위 밖이다. 새 프라이머가 실제로 결합하는지는 습식 실험으로만 알 수 있고, 이 저장소에는 그 공동연구자가 없다.
+Experimental confirmation of a proposal is out of scope. Whether a new primer actually binds can be known only from a wet-lab experiment, and this repository has no collaborator for that.
 
-### 2. 재출현 시간 예측의 이론적 상한 (병렬)
+### 2. Theoretical ceiling on predicting time to rebound (parallel)
 
-예상 4–8주. 외부 데이터 파일이 필요 없다. 공개 페이지: [projects/rebound-ceiling/index.html](projects/rebound-ceiling/index.html). 작업 문서: [projects/rebound-ceiling/README.md](projects/rebound-ceiling/README.md).
+About 4–8 weeks of effort. No external data file is required. Public page: [projects/rebound-ceiling/index.html](projects/rebound-ceiling/index.html). Working note: [projects/rebound-ceiling/README.md](projects/rebound-ceiling/README.md).
 
-사람마다 다른 재활성화 속도와 증식, 푸아송 계수 잡음, 측정 실패율을 넣은 시뮬레이션으로, 측정된 저장소 크기와 재출현 시간의 상관이 어디까지 올라가는지 묻는다. 분포의 형태와 기본 실패율은 코드를 쓰기 전에 문서에 고정한다. 지금은 고정하지 않았다. 잡음을 0으로 둔 경우와 공개된 실패율을 둔 경우를 나란히 볼 계획이다. 관측된 r ≈ −0.37이 어느 쪽에 가까운지는 그 비교의 결과이며, 여기에 미리 적지 않는다.
+A simulation with person-to-person differences in reactivation rate and growth, Poisson counting noise, and a measurement-failure rate asks how high the correlation between measured reservoir size and time to rebound can go. The form of the distribution and the default failure rate are fixed in the note before code is written. They are not fixed now. The plan is to set the zero-noise case beside the case that uses a published failure rate. Which side the observed r ≈ −0.37 is closer to is a result of that comparison, and it is not written here in advance.
 
-## 자료와 접근 제약
+## Data and access limits
 
-작업은 완전히 공개된 자료에서 시작한다.
+The work starts from fully public material.
 
-**프로젝트 1이 받을 공개 서열**
+**Public sequences project 1 would take**
 
 - [Los Alamos HIV Sequence Database](https://www.hiv.lanl.gov/)
-- Scheck 등(2026)이 보고한 GenBank 범위: MN090187–MN090943, MT189273–MT191008, MT191115–MT191120, MW059111–MW059266, MW059441–MW059533, MW059602–MW059688, MW060242–MW063069
-- Lu 등(2018)이 보고한 GenBank 범위: MK114635–MK116224
+- GenBank ranges reported by Scheck et al. (2026): MN090187–MN090943, MT189273–MT191008, MT191115–MT191120, MW059111–MW059266, MW059441–MW059533, MW059602–MW059688, MW060242–MW063069
+- GenBank range reported by Lu et al. (2018): MK114635–MK116224
 
-**지금 받지 않는 자료**
+**Material not being requested now**
 
-- A5345 개인 수준 자료는 SDAC(Statistical and Data Analysis Center)에 요청하고 ACTG 승인이 필요하다.
-- Einkauf 등(*Cell*, 2022)의 프로바이러스 서열은 참가자 보호 때문에 공개되어 있지 않고, 코드화된 조직 협약이 필요하다. 통합 위치와 전사 활성은 논문 보충표에 있다. 아래 GEO는 그 논문이 올린 공개 자료이고, 서열 자체가 아니다. <https://pmc.ncbi.nlm.nih.gov/articles/PMC8809251/>
+- Individual-level A5345 data require a request to SDAC (Statistical and Data Analysis Center) and ACTG approval.
+- Proviral sequences from Einkauf et al. (*Cell*, 2022) are not public, because of participant confidentiality, and require a coded tissue agreement. Integration sites and transcriptional activity are in the paper’s supplementary tables. The GEO deposits below are public data from that paper, and they are not the sequences themselves. <https://pmc.ncbi.nlm.nih.gov/articles/PMC8809251/>
 
-기관 서명은 소속이 없으면 받기 어려울 수 있다. 두 자료는 시작 조건이 아니다. 승인이 생긴 뒤에야 범위를 다시 적는다.
+An institutional signature can be hard to obtain without an affiliation. Neither data set is a condition for starting. The scope is rewritten only if approval exists.
 
-**같이 적어 두는 공개 자원**
+**Public resources noted alongside**
 
-이 목록은 쓸 수 있는 공개 자원이다. 각 세트의 내용을 여기서 요약하지 않고, 프로젝트의 입력으로 이미 골랐다는 뜻도 아니다.
+This list is public material that can be used. The contents of each set are not summarized here, and listing them does not mean they have already been chosen as project inputs.
 
 - [Retrovirus Integration Database](https://rid.cancer.gov/)
 - GEO [GSE144334](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE144334), [GSE168337](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168337), [GSE187515](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE187515), [GSE268010](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE268010), [GSE290636](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE290636)
 
-받은 원본은 커밋하지 않는다. 각 프로젝트의 `data/README.md`가 그 규칙을 반복한다.
+Received originals are not committed. Each project’s `data/README.md` repeats that rule.
 
-## 한계
+## Limits
 
-- 완료된 분석이 없다. 실패율 지도, 축퇴 프라이머 서열, 상관의 상한을 이 저장소가 알고 있는 것처럼 읽으면 안 된다.
-- 계산만 한다. 바이러스, 프라이머, 세포를 만들지 않는다. 프라이머 제안이 나중에 나와도 실험 검증이 필요하다. 그 검증을 맡을 공동연구자는 이 프로젝트에 없다.
-- 독립 연구이다. 대학, 병원, 회사, 연구실, 자금 지원 기관에 소속되어 있지 않다. 학위나 과제를 이 저장소가 대표하지 않는다.
-- 소속이 없어 A5345와 Einkauf 2022 자료의 기관 서명이 어려울 수 있다. 공개 서열로 시작하는 이유는 그 제약이다.
-- 공개 서열의 상당수는 혈액에서 온다. Massanella와 Richman(2016)이 적었듯이 림프구의 대부분은 조직에 있다. 서열 데이터베이스 분석이 조직 저장소를 대표하지 않는다.
-- ‘온전한’은 논문마다 다르다 (White 등, 2022). 프로젝트 1은 그 정의를 하나로 합쳤다고 말하지 않는다.
-- Hill의 약 2000배와 Pinkevych의 50–70배는, 약 1년을 재출현 없이 지내는 데 필요한 감소에 대한 서로 다른 추정이다. 어느 쪽도 이 저장소의 결론이 아니다.
-- 언어 모형은 문헌을 찾고 문장을 다듬는 데 쓸 수 있다. 출처와 숫자는 연구자가 확인한다. 모형이 쓴 문장은 결과가 아니다.
-- 의료 조언이 아니다. 치료의 시작, 중단, 변경을 권하지 않는다.
+- No analysis is finished. A failure-rate map, a degenerate primer sequence, or a correlation ceiling should not be read as something this repository already knows.
+- The work is computation only. It does not make virus, primers, or cells. A later primer proposal would still need experimental confirmation. There is no collaborator on this project to do that confirmation.
+- This is independent work. There is no affiliation with a university, hospital, company, laboratory, or funding agency. This repository does not represent a degree or a grant.
+- Without an affiliation, an institutional signature for the A5345 and Einkauf 2022 data may be hard to obtain. That constraint is why the work starts from public sequences.
+- A large share of public sequences comes from blood. As Massanella and Richman (2016) wrote, most lymphocytes are in tissue. A sequence-database analysis does not represent the tissue reservoir.
+- Intact is defined differently across papers (White et al., 2022). Project 1 does not claim to have collapsed those definitions into one.
+- Hill’s roughly 2,000-fold and Pinkevych’s 50–70-fold are different estimates of the reduction needed to go about a year without rebound. Neither is a conclusion of this repository.
+- A language model can be used to find literature and to edit sentences. The researcher checks sources and numbers. A sentence written by a model is not a result.
+- This is not medical advice. It does not recommend starting, stopping, or changing treatment.
 
-질문과 정정은 [GitHub 이슈](https://github.com/chrisjo-dev/Hiv-research/issues)로 받는다.
+Questions and corrections go to [GitHub issues](https://github.com/chrisjo-dev/Hiv-research/issues).
 
-## 저장소 구조
+## Repository layout
 
 ```text
 .
 ├── README.md
-├── index.html                          # 공개 페이지. GitHub Pages가 main 루트에서 이 파일을 연다
+├── index.html                          # Public page. GitHub Pages opens this file from the root of main
 ├── style.css
-├── background/survey.html              # 앞선 치료제 조사
+├── background/survey.html              # Earlier therapeutics survey
 ├── LICENSE
 ├── projects/README.md
-├── projects/ipda-q4-mismatch/          # 프로젝트 1. 계획
-│   ├── index.html                      # 공개 페이지. 계획된 절차의 도식
+├── projects/ipda-q4-mismatch/          # Project 1. Plan
+│   ├── index.html                      # Public page. Schematic of the planned procedure
 │   ├── README.md
-│   ├── requirements.txt                # 주석만. 설치하거나 실행하지 않음
-│   └── data/README.md                  # 원본은 커밋하지 않음. 데이터 파일 없음
-└── projects/rebound-ceiling/           # 프로젝트 2. 계획. 외부 자료 불필요
-    ├── index.html                      # 공개 페이지. 계획된 절차의 도식
+│   ├── requirements.txt                # Comments only. Not installed or run
+│   └── data/README.md                  # Originals are not committed. No data files
+└── projects/rebound-ceiling/           # Project 2. Plan. No external data required
+    ├── index.html                      # Public page. Schematic of the planned procedure
     ├── README.md
     ├── requirements.txt
     └── data/README.md
 ```
 
-분석 코드 디렉터리는 코드를 쓸 때 만든다. 빈 소스 나무를 결과처럼 두지 않았다.
+An analysis-code directory is created when the code is written. An empty source tree was not left standing in for a result.
 
-## 라이선스
+## License
 
-[MIT License](LICENSE). Copyright © 2026 조원상 (Wonsang Jo).
+[MIT License](LICENSE). Copyright © 2026 Wonsang Jo (Chris Jo).
